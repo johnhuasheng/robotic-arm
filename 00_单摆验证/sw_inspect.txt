@@ -1,0 +1,26 @@
+COM typed connection created
+revision=33.5.0
+收藏 type=FavoriteFolder
+历史记录 type=HistoryFolder
+选择集 type=SelectionSetFolder
+传感器 type=SensorFolder
+设计活页夹 type=DocsFolder
+注解 type=DetailCabinet
+标注 type=InkMarkupFolder
+光源与相机 type=EnvFolder
+实体 type=SolidBodyFolder
+曲面实体 type=SurfaceBodyFolder
+备注 type=CommentsFolder
+方程式 type=EqnFolder
+材质 <未指定> type=MaterialFolder
+前视基准面 type=RefPlane
+上视基准面 type=RefPlane
+右视基准面 type=RefPlane
+原点 type=OriginProfileFeature
+Tables type=ConfigTableFolder
+草图1 type=ProfileFeature
+Segments=4
+ type=1 length=0.0251327412287183
+ type=1 length=0.0251327412287183
+ type=0 length=0.24
+ type=0 length=0.24

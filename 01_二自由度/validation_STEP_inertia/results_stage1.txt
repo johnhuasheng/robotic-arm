@@ -1,0 +1,35 @@
+2R stage1 actual-run report 2026-10-29 14:05:07
+Angles: q1 from +X, q2 relative, CCW+. Gravity [0 -9.81 0].
+A criterion <0.1% each joint; B drift <1e-5. No threshold relaxation.
+
+Random seed=20261029, uniform-area targets=1000
+IK q2-positive branch maximum round-trip error=2.26815094483968e-16 m
+IK q2-negative branch maximum round-trip error=2.83052443350184e-16 m
+rigidBodyTree vs analytic FK maximum XY error=1.99059518868339e-16 m
+rigidBodyTree end Z=0.01m maximum error=1.73472347597681e-18 m
+det(J)=L1*L2*sin(q2), singular at q2=0,+/-pi.
+Branch naming is relative to shoulder-target ray: +q2 elbow below ray, -q2 above ray.
+KINEMATICS_STATUS=PASS
+
+
+A: static gravity torque; applied actuation torque to hold pose
+mp=0.0 kg
+q=[0,0] deg; tau_sim=[0.942951760759,0.188060765484]; tau_analytic=[0.942870397578,0.188043636332] N*m; errors=[0.0086293069229,0.00910913652789] %
+q=[30,-45] deg; tau_sim=[0.835407528534,0.181652751103]; tau_analytic=[0.835335355498,0.181636204803] N*m; errors=[0.0086400073254,0.00910958248071] %
+q=[-60,30] deg; tau_sim=[0.540310902277,0.162865401929]; tau_analytic=[0.540263946707,0.162850566084] N*m; errors=[0.00869122774626,0.00911009742271] %
+q=[120,-60] deg; tau_sim=[-0.283415120316,0.0940303800316]; tau_analytic=[-0.283391562457,0.0940218181661] N*m; errors=[0.00831283019897,0.00910625384351] %
+q=[-120,75] deg; tau_sim=[-0.244466450165,0.132979044762]; tau_analytic=[-0.244446450214,0.13296693041] N*m; errors=[0.00818173136576,0.00911080084652] %
+mp=0.3 kg
+q=[0,0] deg; tau_sim=[2.26730176076,0.776660765484]; tau_analytic=[2.26722039758,0.776643636332] N*m; errors=[0.0035886753921,0.00220553555896] %
+q=[30,-45] deg; tau_sim=[2.04112966072,0.750196692456]; tau_analytic=[2.04105748769,0.750180146156] N*m; errors=[0.00353606090677,0.00220564353459] %
+q=[-60,30] deg; tau_sim=[1.41792845494,0.672607954597]; tau_analytic=[1.41788149937,0.672593118751] N*m; errors=[0.00331167097255,0.00220576821412] %
+q=[120,-60] deg; tau_sim=[-0.356990120316,0.388330380032]; tau_analytic=[-0.356966562457,0.388321818166] N*m; errors=[0.00659945828623,0.00220483759347] %
+q=[-120,75] deg; tau_sim=[-0.196138398759,0.549182096168]; tau_analytic=[-0.196118398807,0.549169981816] N*m; errors=[0.0101978967865,0.00220593852953] %
+A maximum relative error=0.0101978967865 %
+A_PASS=1
+
+B: mp=0.3kg, q0=[30 -45]deg, dq0=0, actual end=5 s; samples=12122
+V zero at shoulder Y=0; E0=0.544278216282586 J; denominator abs(E0), no baseline shifting.
+B maximum relative energy drift=0.000300905028192784; threshold <1e-5; B_PASS=0
+
+RUN_STOPPED: B FAILED: energy relative drift 0.000300905028193 >=1e-5. User confirmation required; C not run.

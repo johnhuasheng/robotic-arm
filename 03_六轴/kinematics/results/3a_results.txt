@@ -1,0 +1,75 @@
+3a run 2026-10-30 14:35:59  MATLAB 24.2.0.2712019 (R2024b)
+Robotics_System_Toolbox license test = 1
+ver robotics: Robotics System Toolbox 24.2
+rigidBodyTree instantiated: 8 bodies
+  zero J2  = (0.060000, 0.200000, 0.000000) m  err 0.00e+00
+  zero J3  = (0.310000, 0.200000, 0.000000) m  err 0.00e+00
+  zero J4  = (0.310000, 0.240000, 0.000000) m  err 2.78e-17
+  zero W   = (0.530000, 0.240000, 0.000000) m  err 2.78e-17
+  zero F   = (0.600000, 0.240000, 0.000000) m  err 1.14e-16
+  zero TCP = (0.700000, 0.240000, 0.000000) m  err 1.14e-16
+[1] zero pose: max point error 1.144e-16 m (limit 1e-9), tool frame error 0.000e+00
+  J1: P1 cos=0.999962 P2 cos=0.999962 P3 cos=0.999962 P4 cos=0.999962
+  J2: P1 cos=0.999962 P2 cos=0.999962 P3 cos=0.999962 P4 cos=0.999962
+  J3: P1 still(|d|=0.0e+00) P2 cos=0.999962 P3 cos=0.999962 P4 cos=0.999962
+  J4: P1 still(|d|=0.0e+00) P2 still(|d|=0.0e+00) P3 still(|d|=0.0e+00) P4 cos=0.999962
+  J5: P1 still(|d|=0.0e+00) P2 still(|d|=0.0e+00) P3 cos=0.999962 P4 cos=0.999962
+  J6: P1 still(|d|=0.0e+00) P2 still(|d|=0.0e+00) P3 still(|d|=0.0e+00) P4 cos=0.999962
+[2] direction check (points J3, W, TCP, TCP+0.05*y_tool; cos > 0.9999 or no motion): PASS
+[3] IK round trip: 1000 poses, 6384 solutions, max pos err 7.044e-16 m (limit 1e-9), max rot err 2.084e-15 rad (limit 1e-9); original q among solutions in 1000/1000
+[4a] rigidBodyTree vs fk_6r, 200 random q: TCP pos 2.289e-16 m, rot 2.899e-16 rad, J3/W 1.249e-16 m (limit 1e-9)
+  pose  1: success, pos 7.83e-15 m, rot 8.96e-09 rad, nearest analytic 8.92e-09 rad
+  pose  2: success, pos 6.23e-15 m, rot 5.29e-09 rad, nearest analytic 3.38e-09 rad
+  pose  3: success, pos 1.29e-15 m, rot 5.78e-09 rad, nearest analytic 2.66e-08 rad
+  pose  4: success, pos 3.89e-16 m, rot 5.00e-09 rad, nearest analytic 2.18e-07 rad
+  pose  5: success, pos 2.78e-17 m, rot 9.25e-09 rad, nearest analytic 3.10e-08 rad
+  pose  6: success, pos 1.56e-13 m, rot 3.66e-09 rad, nearest analytic 2.60e-09 rad
+  pose  7: success, pos 2.84e-16 m, rot 1.25e-09 rad, nearest analytic 2.39e-09 rad
+  pose  8: success, pos 2.64e-15 m, rot 2.12e-09 rad, nearest analytic 5.08e-09 rad
+  pose  9: success, pos 2.37e-16 m, rot 7.81e-09 rad, nearest analytic 9.76e-09 rad
+  pose 10: success, pos 4.69e-16 m, rot 2.46e-09 rad, nearest analytic 5.37e-09 rad
+  pose 11: success, pos 1.29e-13 m, rot 9.84e-09 rad, nearest analytic 8.41e-09 rad
+  pose 12: success, pos 1.65e-15 m, rot 4.92e-09 rad, nearest analytic 7.95e-09 rad
+  pose 13: success, pos 1.96e-15 m, rot 8.08e-09 rad, nearest analytic 1.17e-08 rad
+  pose 14: success, pos 1.37e-15 m, rot 3.61e-09 rad, nearest analytic 1.92e-08 rad
+  pose 15: success, pos 1.36e-15 m, rot 7.11e-09 rad, nearest analytic 7.36e-09 rad
+  pose 16: success, pos 2.02e-16 m, rot 1.20e-08 rad, nearest analytic 1.89e-08 rad
+  pose 17: success, pos 4.31e-16 m, rot 5.41e-09 rad, nearest analytic 7.61e-08 rad
+  pose 18: success, pos 5.10e-15 m, rot 9.02e-09 rad, nearest analytic 9.37e-09 rad
+  pose 19: success, pos 1.50e-15 m, rot 3.43e-09 rad, nearest analytic 4.27e-09 rad
+  pose 20: success, pos 3.49e-15 m, rot 1.28e-08 rad, nearest analytic 5.55e-08 rad
+[4b] numeric IK: converged 20/20 (pose < 1e-6), of those matching an analytic solution (< 1e-4 rad) 20; worst match 2.18e-07 rad, worst pose err 1.28e-08
+grasp q = [ 26.5651 59.8132 -118.0895 0.0000 -31.7237 26.5651] deg
+place q = [ -38.6598 62.2554 -122.5463 0.0000 -29.7091 -128.6598] deg
+  consistency with SPEC section 7 pre-check (2-decimal values): 0.0049 / 0.0046 deg
+[5] trajectory: inside limits 1; min|sin q5| 0.4956; min|sin(q3+phi)| 0.9256; min W-to-J1 distance 0.3202 m
+    (no-singularity margin used here: |sin| > 0.1 and W more than 0.05 m from J1 axis) -> PASS
+[6] parallelogram angle check: not applicable since SPEC v3.0 (J3 direct drive, no linkage)
+mass model (assumed): arm bodies [1.9 1.1 0.75 0.65 0.32 0.05] kg (sum 4.77), gripper 0.30 kg, payload 0.50 kg
+[7a] own RNE vs rigidBodyTree inverseDynamics (trajectory + 50 random states): max |diff| 5.329e-15 N*m (criterion 1e-9, defined here)
+[7] trajectory peaks |tau| (N*m): arm / gripper / payload / total
+    J1  0.4849 / 0.0970 / 0.1617 / 0.7436
+    J2  4.5593 / 0.8105 / 1.3509 / 6.6523
+    J3  1.3217 / 0.4406 / 0.7343 / 2.4966
+    J4  0.0868 / 0.0167 / 0.0431 / 0.1448
+    J5  0.0048 / 0.0220 / 0.0566 / 0.0834
+    J6  0.0001 / 0.0000 / 0.0000 / 0.0001
+    direct drives: tau_M2 = tau2 peak 6.6523, tau_M3 = tau3 peak 2.4966
+[7] static gravity scan (q2 -45:5:150, q3 -150:5:0, q5 -120:15:120, q4 0/90 deg), total load:
+    J2 max |tau_g| 12.8420 N*m at q = [ 0 0 -15 0 15 0] deg
+    J3 max |tau_g| 4.5771 N*m at q = [ 0 -45 -150 0 15 0] deg
+    J4 max |tau_g| 1.2289 N*m at q = [ 0 -30 -150 90 -90 0] deg
+    J5 max |tau_g| 1.2289 N*m at q = [ 0 40 -145 0 105 0] deg
+    J6 max |tau_g| 0.0000 N*m at q = [ 0 30 -65 90 60 0] deg
+    M2 max |tau2| 12.8420 N*m (direct drive)
+[7] peak joint speed (rad/s): [1.423 0.05328 0.09723 0 0.04395 3.386]; M3 direct drive speed |q3d| 0.0972
+[7] drive requirement (motor-side output torque before motor reducer; SF = 2 on max(traj, static)):
+    J1/M1  traj 0.7436  static 0.0000  required 1.4872 N*m  speed 1.4230 rad/s (13.59 rpm)
+    J2/M2  traj 6.6523  static 12.8420  required 25.6840 N*m  speed 0.0533 rad/s (0.51 rpm)
+    J3/M3  traj 2.4966  static 4.5771  required 9.1542 N*m  speed 0.0972 rad/s (0.93 rpm)
+    J4/M4  traj 0.1448  static 1.2289  required 2.4579 N*m  speed 0.0000 rad/s (0.00 rpm)
+    J5/M5  traj 0.0834  static 1.2289  required 2.4579 N*m  speed 0.0440 rad/s (0.42 rpm)
+    J6/M6  traj 0.0001  static 0.0000  required 0.0002 N*m  speed 3.3865 rad/s (32.34 rpm)
+trajectory CSV columns: t, q1..6, qd1..6, tau_arm1..6, tau_grip1..6, tau_load1..6, tau_total1..6, tau_M2, tau_M3 (rad, rad/s, N*m)
+figures: 3a_workspace_singularity.png, 3a_trajectory_indicators.png, 3a_torques.png
+ALL SPEC 3a CHECKS PASS

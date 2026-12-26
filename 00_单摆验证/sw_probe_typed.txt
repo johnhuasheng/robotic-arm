@@ -1,0 +1,14 @@
+COM typed connection created
+revision=33.5.0
+Default part=C:\ProgramData\SolidWorks\SOLIDWORKS 2025\templates\gb_part.prtdot
+MaterialDB=c:\sw2025\sw\solidw~1\lang\chinese-simplified\sldmaterials\solidworks din materials.sldmat
+MaterialDB=c:\sw2025\sw\solidw~1\lang\chinese-simplified\sldmaterials\solidworks materials.sldmat
+MaterialDB=c:\sw2025\sw\solidw~1\lang\chinese-simplified\sldmaterials\sustainability extras.sldmat
+swMassPropertyMomentAboutCenterOfMass=0
+swMassPropertyMomentAboutCoordSys=1
+System.Object GetMacroMethods(System.String, Int32)
+Boolean RunAttachedMacro(System.String, System.String, System.String)
+Boolean RunMacro2(System.String, System.String, System.String, Int32, Int32 ByRef)
+Boolean RunMacro(System.String, System.String, System.String)
+System.String GetCurrentMacroPathFolder()
+System.String GetCurrentMacroPathName()

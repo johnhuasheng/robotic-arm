@@ -1,0 +1,8 @@
+Random seed=20261029, uniform-area targets=1000
+IK q2-positive branch maximum round-trip error=2.26815094483968e-16 m
+IK q2-negative branch maximum round-trip error=2.83052443350184e-16 m
+rigidBodyTree vs analytic FK maximum XY error=1.99059518868339e-16 m
+rigidBodyTree end Z=0.01m maximum error=1.73472347597681e-18 m
+det(J)=L1*L2*sin(q2), singular at q2=0,+/-pi.
+Branch naming is relative to shoulder-target ray: +q2 elbow below ray, -q2 above ray.
+KINEMATICS_STATUS=PASS

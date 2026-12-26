@@ -1,0 +1,15 @@
+VIDEO_STATUS=FAILED
+错误使用 assert
+Collapsed Explorer viewport: visible image is a thin strip.
+
+出错 validate_control_video (第 15 行)
+  assert(numel(visibleRows)>200,'Collapsed Explorer viewport: visible image is a thin strip.');
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+出错 export_control_video (第 23 行)
+ validate_control_video();
+ ^^^^^^^^^^^^^^^^^^^^^^^^
+出错 @(~,~)export_control_video('write')
+
+出错 timer/timercb (第 90 行)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

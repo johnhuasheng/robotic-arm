@@ -1,0 +1,121 @@
+﻿SW 33.5.0  2026-10-31T21:51:44
+aluminium: 6061 合金 rho=2700 db=c:\sw2025\sw\solidw~1\lang\chinese-simplified\sldmaterials\solidworks materials.sldmat
+motor steel: AISI 1020 rho=7900 db=c:\sw2025\sw\solidw~1\lang\chinese-simplified\sldmaterials\solidworks materials.sldmat
+base: plane normal signs X/Y/Z = 1/1/1
+base: chamfer cabin top facets d=10 mm on 8 edges
+base: fillet skirt rim r=2 mm on 1 edges
+base: fillet drum rim r=2 mm on 1 edges
+base: colour 0.227450980392157,0.243137254901961,0.266666666666667,0.45
+base: face colour side stripes on 2 faces
+base: face colour feet on 4 faces
+base: face colour J1 base ring on 1 faces
+base: face colour controller board on 1 faces
+base: face colour chips on 3 faces
+base: face colour standoffs on 4 faces
+base: face colour corner screws on 4 faces
+base: face colour J1 bearing ring on 1 faces
+base: face colour core on 2 faces
+base: face colour connector ports on 3 faces
+base: features=36 bbox_mm=(-110,0,-111)-(110,80,111) expected max dev=0.000 mm
+base: mass=3.6871 kg density=2700 saved
+turret: plane normal signs X/Y/Z = 1/1/1
+turret: fillet cheek +z outline r=3 mm on 4 edges
+turret: fillet cheek -z outline r=3 mm on 4 edges
+turret: fillet disc rim r=2 mm on 1 edges
+turret: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+turret: face colour J1 column on 4 faces
+turret: face colour J2 module bodies on 2 faces
+turret: face colour J2 -Z end cap on 2 faces
+turret: face colour J2 -Z flange bolts on 8 faces
+turret: face colour J1 rings on 2 faces
+turret: face colour J2 rings on 2 faces
+turret: features=30 bbox_mm=(-77,60,-77)-(100,240,77) expected max dev=0.000 mm
+turret: mass=2.4432 kg density=2700 saved
+m1: plane normal signs X/Y/Z = 1/1/1
+m1: fillet cap rim r=3 mm on 1 edges
+m1: fillet body rim r=1.5 mm on 1 edges
+m1: colour 0.117647058823529,0.12156862745098,0.133333333333333,0.5
+m1: features=8 bbox_mm=(-70,60,-20)-(-30,148,20) expected max dev=0.000 mm
+m1: mass=0.4237 kg density=7900 saved
+m2: plane normal signs X/Y/Z = 1/1/1
+m2: colour 0.117647058823529,0.12156862745098,0.133333333333333,0.5
+m2: face colour drive housing on 2 faces
+m2: face colour drive ring on 1 faces
+m2: face colour cap bolts on 6 faces
+m2: features=6 bbox_mm=(25,165,36)-(95,235,62.5) expected max dev=0.000 mm
+m2: mass=0.7151 kg density=7900 saved
+m3: plane normal signs X/Y/Z = 1/1/1
+m3: colour 0.117647058823529,0.12156862745098,0.133333333333333,0.5
+m3: face colour drive housing on 2 faces
+m3: face colour drive ring on 1 faces
+m3: face colour cap bolts on 6 faces
+m3: features=6 bbox_mm=(219,-31,-61.5)-(281,31,-37) expected max dev=0.000 mm
+m3: mass=0.5116 kg density=7900 saved
+upper_arm: plane normal signs X/Y/Z = 1/1/1
+upper_arm: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+upper_arm: face colour orange cable on 2 faces
+upper_arm: face colour blue cable on 2 faces
+upper_arm: face colour hub bolts on 24 faces
+upper_arm: features=19 bbox_mm=(-25,-25,-37)-(275,25,30) expected max dev=0.000 mm
+upper_arm: mass=0.5388 kg density=2700 saved
+elbow: plane normal signs X/Y/Z = 1/1/1
+elbow: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+elbow: face colour elbow pockets on 3 faces
+elbow: face colour J3 rings on 2 faces
+elbow: face colour J3 output flanges on 2 faces
+elbow: face colour J3 bolts on 12 faces
+elbow: features=17 bbox_mm=(-31.5,-31.5,-36.5)-(31.5,64,36.5) expected max dev=0.000 mm
+elbow: mass=0.4765 kg density=2700 saved
+m4: plane normal signs X/Y/Z = 1/1/1
+m4: colour 0.117647058823529,0.12156862745098,0.133333333333333,0.5
+m4: face colour drive housing on 2 faces
+m4: face colour drive ring on 1 faces
+m4: face colour cap bolts on 6 faces
+m4: features=6 bbox_mm=(-62.5,17,-23)-(-28,63,23) expected max dev=0.000 mm
+m4: mass=0.3944 kg density=7900 saved
+forearm: plane normal signs X/Y/Z = 1/1/1
+forearm: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+forearm: face colour crossbar pockets on 2 faces
+forearm: face colour J4 ring on 1 faces
+forearm: face colour J5 rings on 2 faces
+forearm: face colour J4 bolts on 8 faces
+forearm: face colour J5 cap bolts on 6 faces
+forearm: face colour orange cable on 1 faces
+forearm: face colour blue cable on 1 faces
+forearm: features=24 bbox_mm=(-28,-27.5,-37.5)-(246.5,27.5,32) expected max dev=0.000 mm
+forearm: mass=0.4853 kg density=2700 saved
+m5: plane normal signs X/Y/Z = 1/1/1
+m5: colour 0.117647058823529,0.12156862745098,0.133333333333333,0.5
+m5: face colour drive housing on 2 faces
+m5: face colour drive ring on 1 faces
+m5: face colour cap bolts on 6 faces
+m5: features=6 bbox_mm=(197,-23,32)-(243,23,52.5) expected max dev=0.000 mm
+m5: mass=0.2262 kg density=7900 saved
+wrist: plane normal signs X/Y/Z = 1/1/1
+wrist: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+wrist: face colour J6 ring on 1 faces
+wrist: face colour hub bolts on 12 faces
+wrist: features=12 bbox_mm=(-25,-25,-30)-(60,25,32) expected max dev=0.000 mm
+wrist: mass=0.2653 kg density=2700 saved
+m6: plane normal signs X/Y/Z = 1/1/1
+m6: colour 0.117647058823529,0.12156862745098,0.133333333333333,0.5
+m6: features=2 bbox_mm=(12.4,-11,-11)-(62,11,11) expected max dev=0.000 mm
+m6: mass=0.1437 kg density=7900 saved
+flange: plane normal signs X/Y/Z = 1/1/1
+flange: fillet rims r=1.5 mm on 2 edges
+flange: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+flange: features=3 bbox_mm=(62,-25,-25)-(70,25,25) expected max dev=0.000 mm
+flange: mass=0.0395 kg density=2700 saved
+gripper: plane normal signs X/Y/Z = 1/1/1
+gripper: colour 0.227450980392157,0.243137254901961,0.266666666666667,0.45
+gripper: face colour serrated pads on 22 faces
+gripper: face colour palm accents on 2 faces
+gripper: face colour pin caps on 16 faces
+gripper: face colour adaptor on 1 faces
+gripper: features=36 bbox_mm=(70,-25,-22)-(165,25,22) expected max dev=0.000 mm
+gripper: mass=0.2179 kg density=2700 saved
+sign_probe: plane normal signs X/Y/Z = 1/1/1
+sign_probe: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+sign_probe: features=1 bbox_mm=(-63.956,-6,-4)-(6,21.529,4) expected max dev=0.000 mm
+sign_probe: mass=0.0180 kg density=2700 saved
+ALL PARTS OK

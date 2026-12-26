@@ -1,0 +1,9 @@
+SW=33.5.0
+Mate type=1 error=1 created=True
+Exception calling "Run" with "2" argument(s): "Mate failed 1"
+At C:\Users\HJK\Desktop\机器人期末作业\01_二自由度\run_cad.ps1:15 char:2
++  [ArmCad]::Run($PSScriptRoot,$Mode)
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : Exception
+ 

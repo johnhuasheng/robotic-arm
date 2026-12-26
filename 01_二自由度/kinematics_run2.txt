@@ -1,0 +1,17 @@
+                points: 1000
+         ik_plus_max_m: 2.2682e-16
+        ik_minus_max_m: 2.8305e-16
+    rbt_max_xy_error_m: 1.9906e-16
+     rbt_max_z_error_m: 1.7347e-18
+
+
+ans = 
+
+  包含以下字段的 struct:
+
+                points: 1000
+         ik_plus_max_m: 2.2682e-16
+        ik_minus_max_m: 2.8305e-16
+    rbt_max_xy_error_m: 1.9906e-16
+     rbt_max_z_error_m: 1.7347e-18
+

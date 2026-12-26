@@ -1,0 +1,14 @@
+﻿SW revision=33.5.0
+OK  base | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\base.SLDPRT
+OK  snodo centrale | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\snodo centrale.SLDPRT
+OK  tronco | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\tronco.SLDPRT
+OK  connessione per asse alto | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\connessione per asse alto.SLDPRT
+OK  snodo alto | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\snodo alto.SLDPRT
+OK  asse snodi | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\asse snodi.SLDPRT
+OK  becco | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\becco.SLDPRT
+OK  becco_2 | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\becco_2.SLDPRT
+OK  testina | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\testina.SLDPRT
+OK  utensile | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\utensile.SLDPRT
+OK  motore | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\motore.SLDPRT
+OK  motore per testa | C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\motore per testa.SLDPRT
+dependencies=12 missing=0

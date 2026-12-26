@@ -1,0 +1,704 @@
+<title>六轴机械臂实验台</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one-screen lab bench. Header / [part tree | 3D stage | inspector + control panel] / task dock. Stacks on phones. */
+:root {
+  --bg: #eef0ea; --panel: #f9faf6; --stage: #e4e7df; --line: #d5d9cd; --fg: #1d211b; --muted: #5f6659;
+  --accent: #5fae14; --accent-ink: #2f5a08; --accent-soft: #e2f1cf; --on-accent: #142305; --warn: #c8780c; --bad: #c43c35; --ok: #3d8c2a;
+  --table: #d8d3c4; --chip: #eef1e8; --tip: #1d211b; --on-tip: #f4f6ef; --cool: #7d8fa3;
+  --f-display: "Barlow Condensed", "Noto Sans SC", "Arial Narrow", sans-serif;
+  --f-body: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161915; --panel: #1d211c; --stage: #22271f; --line: #343a30; --fg: #e7ebe2; --muted: #9aa290;
+  --accent: #8fd63e; --accent-ink: #c9f39a; --accent-soft: #2c3a1d; --on-accent: #142305; --warn: #e2a24a; --bad: #ec6b62; --ok: #7cc95e;
+  --table: #3a3a33; --chip: #262b23; --tip: #e7ebe2; --on-tip: #161915; --cool: #8796a8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161915; --panel: #1d211c; --stage: #22271f; --line: #343a30; --fg: #e7ebe2; --muted: #9aa290;
+  --accent: #8fd63e; --accent-ink: #c9f39a; --accent-soft: #2c3a1d; --on-accent: #142305; --warn: #e2a24a; --bad: #ec6b62; --ok: #7cc95e;
+  --table: #3a3a33; --chip: #262b23; --tip: #e7ebe2; --on-tip: #161915; --cool: #8796a8; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--f-body); }
+* { box-sizing: border-box; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app { height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 10px;
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark { width: 34px; height: 34px; border-radius: 9px; background: var(--fg); color: var(--bg); display: grid; place-items: center; font: 700 15px var(--f-display); letter-spacing: .04em; }
+.brand h1 { margin: 0; font: 700 22px/1 var(--f-display); letter-spacing: .02em; }
+.brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.stats { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.stat { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.stat b { color: var(--fg); font: 500 12px var(--f-mono); }
+kbd { font: 500 11px var(--f-mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--panel); }
+.main { min-height: 0; display: grid; grid-template-columns: 240px minmax(0, 1fr) 310px; gap: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.eyebrow { font: 600 11px var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ph { padding: 12px 14px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ph h2 { margin: 0; font: 600 17px var(--f-display); letter-spacing: .02em; }
+.scroll { overflow: auto; min-height: 0; }
+.search { margin: 0 12px 8px; display: flex; }
+.search input { width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 6px 10px; }
+.grp { padding: 0 8px 6px; }
+.grp-h { display: flex; align-items: center; gap: 8px; padding: 6px 6px 4px; font-size: 12px; color: var(--muted); }
+.grp-h .code { font: 500 11px var(--f-mono); color: var(--accent-ink); background: var(--accent-soft); border-radius: 5px; padding: 0 5px; }
+.part { width: 100%; text-align: left; border: 0; background: transparent; border-radius: 7px; padding: 5px 8px 5px 14px; display: flex; justify-content: space-between; gap: 8px; }
+.part:hover { background: var(--chip); }
+.part[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
+.part small { font: 400 11px var(--f-mono); color: var(--muted); white-space: nowrap; }
+.stage { position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: var(--r); min-height: 300px; overflow: hidden; }
+#viewport { position: absolute; inset: 0; }
+#viewport canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.stage-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+.stage-top > * { pointer-events: auto; }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; border-radius: 7px; padding: 4px 10px; font-size: 13px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 560px; }
+.tog { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 4px 9px; font-size: 12px; color: var(--muted); }
+.tog[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.stage-title { position: absolute; left: 14px; bottom: 12px; pointer-events: none; }
+.stage-title .eyebrow { display: block; }
+.stage-title strong { font: 700 26px/1.1 var(--f-display); letter-spacing: .01em; }
+.floaters { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 6px; justify-items: end; }
+.floater { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.legend-ws { display: flex; align-items: center; gap: 6px; }
+.grad { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--cool), var(--accent)); }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lbl { position: absolute; transform: translate(-50%, -130%); font: 500 11px var(--f-mono); background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+.lbl.small { font: 400 10px var(--f-body); padding: 0 5px; color: var(--muted); transform: translate(-50%, 0); }
+.lbl.small.on { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+.tip { position: absolute; pointer-events: none; background: var(--tip); color: var(--on-tip); font-size: 12px; border-radius: 6px; padding: 3px 8px; white-space: nowrap; transform: translate(12px, -28px); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
+.side { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; min-height: 0; }
+.insp { padding: 0 14px 12px; display: grid; gap: 8px; }
+.insp h3 { margin: 0; font: 700 20px/1.15 var(--f-body); }
+.insp .desc { margin: 0; color: var(--muted); font-size: 13px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 12px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; font: 400 12px var(--f-mono); font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; font-size: 11px; border-radius: 5px; padding: 0 6px; background: var(--chip); border: 1px solid var(--line); color: var(--muted); }
+.chart { display: grid; gap: 2px; }
+.chart canvas { width: 100%; height: 86px; display: block; }
+.chart .cap { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.jrow { display: grid; grid-template-columns: 30px minmax(0, 1fr) 66px; align-items: center; gap: 8px; padding: 3px 14px; }
+.jrow b { font: 600 13px var(--f-display); }
+.jrow output { font: 400 12px var(--f-mono); text-align: right; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.checks { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 14px 4px; }
+.chk { font-size: 11px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); }
+.chk.ok { color: var(--ok); } .chk.bad { color: var(--bad); border-color: var(--bad); }
+.note { padding: 4px 14px; font: 400 12px var(--f-mono); color: var(--muted); }
+.note.strong { color: var(--fg); }
+.btns { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 14px 12px; }
+.btn { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 4px 10px; font-size: 12px; }
+.btn:hover { border-color: var(--accent); }
+.status { margin: 4px 14px; border-radius: 8px; padding: 6px 10px; font-size: 12px; border: 1px solid var(--line); }
+.status.ok { border-color: var(--ok); color: var(--ok); } .status.bad { border-color: var(--bad); color: var(--bad); }
+.dock { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; }
+.play { display: flex; align-items: center; gap: 8px; }
+.go { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 9px; padding: 8px 16px; font-weight: 700; min-width: 108px; }
+.speed { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 6px 8px; font: 500 12px var(--f-mono); }
+.timeline { display: grid; gap: 5px; min-width: 0; }
+.tl-head { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.tl-head strong { color: var(--fg); font-weight: 500; }
+.track { position: relative; height: 26px; border-radius: 7px; overflow: hidden; display: flex; cursor: pointer; background: var(--chip); }
+.track i { display: block; height: 100%; border-right: 1px solid var(--panel); }
+.track i.move { background: color-mix(in srgb, var(--muted) 22%, transparent); }
+.track i.line { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.track i.grip { background: var(--accent); }
+.track i.rel { background: color-mix(in srgb, var(--warn) 70%, transparent); }
+.head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); pointer-events: none; }
+.legend { display: flex; gap: 12px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; background: var(--c); }
+.meters { display: grid; grid-template-columns: repeat(6, 44px); gap: 6px; align-items: end; }
+.m { display: grid; gap: 3px; justify-items: center; font: 400 10px var(--f-mono); color: var(--muted); }
+.m .bar { width: 14px; height: 46px; background: var(--chip); border-radius: 4px; position: relative; overflow: hidden; }
+.m .bar i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); }
+.m output { color: var(--fg); }
+.foot { grid-column: 1 / -1; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 1150px) { .main { grid-template-columns: 210px minmax(0, 1fr); } .side { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: auto; } }
+@media (max-width: 760px) {
+  html, body { height: auto; } .app { height: auto; }
+  .main { grid-template-columns: 1fr; } .stage { height: 62vh; } .tree { max-height: 260px; }
+  .side { grid-template-columns: 1fr; } .dock { grid-template-columns: 1fr; }
+  .meters { grid-template-columns: repeat(6, minmax(0, 1fr)); } .stats { margin-left: 0; } .tools { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="mark">R6</div>
+      <div><h1>六轴桌面机械臂实验台</h1><p>SolidWorks 实体 · Simscape 抓放仿真 · 解析逆解 · 拖动旋转、滚轮缩放、单击选零件、双击聚焦 · <kbd>空格</kbd> 播放 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 视图 <kbd>I</kbd> 末端拖拽</p></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="main">
+    <section class="panel tree" aria-label="部件">
+      <div class="ph"><h2>部件</h2><span class="eyebrow" id="partCount"></span></div>
+      <div class="search"><input id="q" type="search" placeholder="搜索零件，例如 电机、连杆" aria-label="搜索零件"></div>
+      <div class="scroll" id="tree"></div>
+    </section>
+
+    <section class="stage" aria-label="三维视图">
+      <div id="viewport"></div>
+      <div class="labels" id="labels"></div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="loading" id="loading">正在载入 23 个零件的实体模型…</div>
+      <div class="stage-top">
+        <div class="seg" role="group" aria-label="显示方式">
+          <button id="m-asm" aria-pressed="true">整机</button>
+          <button id="m-exp" aria-pressed="false">爆炸视图</button>
+          <button id="m-tile" aria-pressed="false">零件平铺</button>
+        </div>
+        <div class="tools">
+          <button class="tog" id="t-lbl" aria-pressed="true">关节标注</button>
+          <button class="tog" id="t-ws" aria-pressed="false">工作空间</button>
+          <button class="tog" id="t-cut" aria-pressed="false">剖切</button>
+          <button class="tog" id="t-ghost" aria-pressed="false">关键姿态残影</button>
+          <button class="tog" id="t-soft" aria-pressed="false">软限位面</button>
+          <button class="tog" id="t-path" aria-pressed="true">TCP 轨迹</button>
+          <button class="tog" id="t-view">复位视角</button>
+        </div>
+      </div>
+      <div class="stage-title"><span class="eyebrow" id="modeEyebrow">Assembly</span><strong id="modeTitle">整机</strong></div>
+      <div class="floaters">
+        <div class="floater" id="wsBox" hidden><span class="legend-ws">可操作度 低 <span class="grad"></span> 高</span><label for="wsLayer">层</label>
+          <select id="wsLayer" class="speed" aria-label="工作空间高度层"></select><output id="wsCount"></output></div>
+        <div class="floater" id="cutBox" hidden><label for="cut">剖切面 Z</label><input id="cut" type="range" min="-60" max="60" step="1" value="0"><output id="cutv">0 mm</output></div>
+        <div class="floater" id="explodeBox" hidden><label for="ex">拆解间距</label><input id="ex" type="range" min="0" max="1" step="0.01" value="0.6"></div>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-label="零件信息">
+        <div class="ph"><span class="eyebrow">零件信息</span><span class="badge" id="iBody">—</span></div>
+        <div class="insp scroll" id="insp"></div>
+      </section>
+      <section class="panel" aria-label="控制">
+        <div class="ph"><div class="seg" role="group" aria-label="控制方式"><button id="c-joint" aria-pressed="true">关节</button><button id="c-ik" aria-pressed="false">末端拖拽</button></div><span class="badge" id="ctlMode">手动</span></div>
+        <div class="scroll">
+          <div id="jointPanel">
+            <div id="sliders"></div>
+            <div class="jrow"><b>夹</b><input id="g" type="range" min="0" max="20.8" step="0.1" value="0" aria-label="夹爪张开角"><output id="gv">18 mm</output></div>
+            <div class="btns">
+              <button class="btn" id="p-zero">零位</button>
+              <button class="btn" id="p-home">初始位</button>
+              <button class="btn" id="p-grasp">抓取位</button>
+              <button class="btn" id="p-place">放置位</button>
+            </div>
+          </div>
+          <div id="ikPanel" hidden>
+            <p class="note">夹爪竖直向下，设定 TCP 目标；页面用与 MATLAB 相同的解析逆解（Pieper）求 8 组解，取满足限位、软限位和 S3 且离当前姿态最近的一组。也可以在三维视图里拖动绿色目标球。</p>
+            <div class="jrow"><b>X</b><input id="ix" type="range" min="-700" max="700" step="1"><output id="ixv"></output></div>
+            <div class="jrow"><b>Y</b><input id="iy" type="range" min="40" max="460" step="1"><output id="iyv"></output></div>
+            <div class="jrow"><b>Z</b><input id="iz" type="range" min="-700" max="700" step="1"><output id="izv"></output></div>
+            <div class="jrow"><b>偏航</b><input id="ip" type="range" min="-180" max="180" step="1"><output id="ipv"></output></div>
+            <div class="status" id="ikStatus">—</div>
+            <div class="note" id="ikInfo"></div>
+            <div class="btns"><button class="btn" id="ik-cur">取当前 TCP</button><button class="btn" id="ik-rand">工作空间随机点</button><button class="btn" id="ik-grasp">第 1 个抓取点</button></div>
+            <div class="note" id="ikCheck"></div>
+          </div>
+          <div class="checks" id="checks"></div>
+          <div class="note strong" id="tcp"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="dock" aria-label="抓放任务回放">
+    <div class="play">
+      <button class="go" id="play">▶ 播放任务</button>
+      <select class="speed" id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    </div>
+    <div class="timeline">
+      <div class="tl-head"><span><strong id="phase">待机</strong> <span id="phaseObj"></span></span><span id="clock"></span></div>
+      <div class="track" id="track" role="slider" aria-label="任务时间" tabindex="0"><div class="head" id="head"></div></div>
+      <div class="legend"><span style="--c: color-mix(in srgb, var(--muted) 35%, transparent)">关节插补移动</span><span style="--c: color-mix(in srgb, var(--accent) 45%, transparent)">笛卡尔直线升降</span><span style="--c: var(--accent)">合拢夹取</span><span style="--c: color-mix(in srgb, var(--warn) 70%, transparent)">张开释放</span></div>
+    </div>
+    <div class="meters" id="meters" aria-label="电机力矩占上限比例"></div>
+    <div class="foot"><span id="src"></span><span>电机柱：|τ| / 力矩上限（3b 驱动需求，SF 2）</span></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="assets/robot_data.js"></script>
+<script src="assets/workspace.js"></script>
+<script src="assets/robot6_parts_glb.js"></script>
+<script>
+(function () {
+const D = window.ROBOT_DATA, WS = window.ROBOT_WS, deg = Math.PI / 180, $ = (id) => document.getElementById(id);
+const loading = $('loading');
+if (!window.THREE || !D || !WS || !window.ROBOT_GLB_B64) { loading.textContent = '三维库或模型数据没有载入。请检查网络连接（three.js 来自 jsDelivr），并确认 assets 文件夹与本页面在同一目录。'; return; }
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const BODY = ['底座（固定）', 'J1 转台组', 'J2 大臂组', 'J3 肘部组', 'J4 小臂组', 'J5 手腕组', 'J6 法兰与夹爪', '夹爪连杆 +', '夹爪连杆 −', '手指 +', '手指 −'];
+const GROUPS = [[0, 'BASE', '底座'], [1, 'J1', '转台'], [2, 'J2', '大臂'], [3, 'J3', '肘部'], [4, 'J4', '小臂'], [5, 'J5', '手腕'], [6, 'J6', '法兰与夹爪']];
+const groupOf = (b) => (b >= 6 ? 6 : b);
+const MOTOR = { m1: 0, m2: 1, m3: 2, m4: 3, m5: 4, m6: 5 };
+const LINKS = ['grip_link_ap', 'grip_link_bp', 'grip_link_an', 'grip_link_bn'];
+const S = D.series, N = S.t.length, rate = D.meta.rate, tEnd = D.task.tend, KP = WS.P;
+
+/* ---------- header ---------- */
+const mass = D.parts.reduce((s, p) => s + p.mass, 0);
+$('stats').innerHTML = [['自由度', '6'], ['零位 TCP', '700 mm'], ['实体质量', mass.toFixed(2) + ' kg'], ['竖直抓取可达点', WS.reach.toLocaleString()], ['任务', '3 物体叠放']]
+  .map(([k, v]) => `<span class="stat">${k} <b>${v}</b></span>`).join('');
+$('partCount').textContent = D.parts.length + ' parts';
+$('src').textContent = '数据：' + D.meta.source + ' · 生成于 ' + D.meta.generated + ' · 工作空间与逆解核对：MATLAB ik_6r / fk_6r';
+
+/* ---------- kinematics in JS (port of kinematics/fk_6r.m and ik_6r.m) ---------- */
+const mul = (A, B) => A.map((r) => [0, 1, 2].map((j) => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+const tr = (A) => [0, 1, 2].map((i) => [A[0][i], A[1][i], A[2][i]]);
+const mv = (A, v) => A.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+const add = (a, b) => a.map((x, i) => x + b[i]);
+const rx = (a) => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]];
+const ry = (a) => [[Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)]];
+const rz = (a) => [[Math.cos(a), -Math.sin(a), 0], [Math.sin(a), Math.cos(a), 0], [0, 0, 1]];
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+function fk(qd) {
+  const q = qd.map((v) => v * deg), R1 = ry(q[0]), R2 = mul(R1, rz(q[1])), R3 = mul(R1, rz(q[1] + q[2])), R6 = mul(mul(mul(R3, rx(q[3])), rz(q[4])), rx(q[5]));
+  const J2 = mv(R1, [KP.a1, KP.d1, 0]), J3 = add(J2, mv(R2, [KP.a2, 0, 0])), J4 = add(J3, mv(R3, [0, KP.a3, 0])), W = add(J4, mv(R3, [KP.d4, 0, 0]));
+  return { W, TCP: add(W, [R6[0][0], R6[1][0], R6[2][0]].map((x) => x * (KP.d6 + KP.tool))), R: R6 };
+}
+function ik(p, R) {   // rows in ik_6r order: front shoulder (1-4), back (5-8); elbow up, down; wrist +, -
+  const out = [], L = KP.d6 + KP.tool, W = [p[0] - L * R[0][0], p[1] - L * R[1][0], p[2] - L * R[2][0]];
+  for (const sh of [1, -1]) {
+    const q1 = Math.atan2(-W[2], W[0]) + (sh < 0 ? Math.PI : 0), r = sh * Math.hypot(W[0], W[2]) - KP.a1, h = W[1] - KP.d1;
+    const c = (r * r + h * h - KP.a2 * KP.a2 - KP.L3 * KP.L3) / (2 * KP.a2 * KP.L3);
+    for (const el of [-1, 1]) for (const wr of [1, -1]) {
+      if (Math.abs(c) > 1 + 1e-12) { out.push(null); continue; }
+      const th = el * Math.acos(Math.max(-1, Math.min(1, c))), q2 = Math.atan2(h, r) - Math.atan2(KP.L3 * Math.sin(th), KP.a2 + KP.L3 * Math.cos(th)), q3 = th - KP.phi;
+      const M = mul(tr(mul(ry(q1), rz(q2 + q3))), R);
+      const q5 = Math.atan2(wr * Math.hypot(M[1][0], M[2][0]), M[0][0]), q4 = Math.atan2(wr * M[2][0], wr * M[1][0]);
+      const Nn = mul(tr(mul(rx(q4), rz(q5))), M), q6 = Math.atan2(Nn[2][1], Nn[1][1]);
+      out.push([q1, q2, q3, q4, q5, q6].map((v) => wrap(v) / deg));
+    }
+  }
+  return out;
+}
+function limitsOk(q) {
+  const inRange = q.every((v, i) => v >= D.joints[i].min - 1e-9 && v <= D.joints[i].max + 1e-9);
+  const k = fk(q), L = D.limits, y0 = L.ySoft - 1e-9, q4 = wrap(q[3] * deg) / deg;
+  const s3a = !(q[2] < L.s3aQ3 && q4 > L.s3aQ4[0] && q4 < L.s3aQ4[1]), s3b = !(q[2] < L.s3bQ3 && Math.abs(q[4]) > L.s3bQ5);
+  return { all: inRange && k.W[1] >= y0 && k.TCP[1] >= y0 && s3a && s3b, inRange, w: k.W[1] >= y0, t: k.TCP[1] >= y0, s3a, s3b, k };
+}
+const ROW = (i) => (i < 4 ? '前方肩' : '后方肩') + ' · ' + (i % 4 < 2 ? '肘上' : '肘下') + ' · 腕 ' + (i % 2 ? '−' : '+');
+const Rg = [[0, 1, 0], [-1, 0, 0], [0, 0, 1]];
+// self-check against MATLAB: same targets, first valid solution in ik_6r order
+let ikMaxDiff = 0, ikAgree = 0;
+WS.check.forEach((c) => { const sols = ik(c.p.map((v) => v / 1000), Rg); const s = sols.find((q) => q && limitsOk(q).all);
+  if (s) { const d = Math.max(...s.map((v, i) => Math.abs(wrap((v - c.q[i]) * deg) / deg))); ikMaxDiff = Math.max(ikMaxDiff, d); if (d < 1e-6) ikAgree++; } });
+
+/* ---------- renderer ---------- */
+const host = $('viewport');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.78;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.localClippingEnabled = true;
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+if (THREE.RoomEnvironment) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture; }
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 30);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 0.12; controls.maxDistance = 4;
+let fly = null;
+function flyTo(pos, tgt) { fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, k: 0 }; }
+function resetView() { flyTo(new THREE.Vector3(1.05, 0.72, 1.18), new THREE.Vector3(0.24, 0.16, -0.01)); }
+camera.position.set(1.05, 0.72, 1.18); controls.target.set(0.24, 0.16, -0.01); controls.update();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8d9286, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(1.0, 1.8, 0.9); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -0.8, right: 0.8, top: 0.8, bottom: -0.8, near: 0.5, far: 4 });
+sun.shadow.bias = -0.0004; sun.shadow.radius = 4; scene.add(sun);
+const tableMat = new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0 });
+const T = D.scene.table, table = new THREE.Mesh(new THREE.BoxGeometry(T[0], T[1], T[2]), tableMat);
+table.position.set(T[3], T[4], T[5]); table.receiveShadow = true; scene.add(table);
+const grid = new THREE.GridHelper(0.9, 18, 0x000000, 0x000000); grid.material.opacity = 0.08; grid.material.transparent = true; grid.position.set(0.2, 0.0006, 0); scene.add(grid);
+function applyTheme() { scene.background = new THREE.Color(css('--stage')); tableMat.color.set(css('--table')); colorWorkspace(); drawChart(); }
+const fixtures = new THREE.Group(); scene.add(fixtures);
+function box(size, color, pos, parent) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05 }));
+  m.position.set(pos[0], pos[1], pos[2]); m.castShadow = true; m.receiveShadow = true; (parent || scene).add(m); return m;
+}
+D.scene.pickStands.forEach((p) => box(D.scene.standSize, 0x5b7fa6, p, fixtures));
+box(D.scene.placeSize, 0x4f9a52, D.scene.placeStand, fixtures);
+const objs = D.scene.objColors.map((c) => box(D.scene.objSize, new THREE.Color(c).getHex(), [0, 0, 0], fixtures));
+const softPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.95), new THREE.MeshBasicMaterial({ color: 0xc43c35, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }));
+softPlane.rotation.x = -Math.PI / 2; softPlane.position.set(0.2, D.limits.ySoft, 0); softPlane.visible = false; scene.add(softPlane);
+const pathPts = []; for (let k = 0; k < N; k += 2) pathPts.push(new THREE.Vector3(S.tcp[k][0] / 1000, S.tcp[k][1] / 1000, S.tcp[k][2] / 1000));
+const path = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pathPts), new THREE.LineBasicMaterial({ color: 0x5fae14, transparent: true, opacity: 0.75 }));
+scene.add(path);
+
+/* workspace cloud (MATLAB export_workspace.m) */
+const wsGeo = new THREE.BufferGeometry(), wsN = WS.pts.length, wsPos = new Float32Array(wsN * 3), wsCol = new Float32Array(wsN * 3);
+WS.pts.forEach((p, i) => { wsPos[3 * i] = p[0] / 1000; wsPos[3 * i + 1] = p[1] / 1000; wsPos[3 * i + 2] = p[2] / 1000; });
+wsGeo.setAttribute('position', new THREE.BufferAttribute(wsPos, 3)); wsGeo.setAttribute('color', new THREE.BufferAttribute(wsCol, 3));
+const wsCloud = new THREE.Points(wsGeo, new THREE.PointsMaterial({ size: 0.007, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false }));
+wsCloud.visible = false; scene.add(wsCloud);
+$('wsLayer').innerHTML = WS.heights_mm.map((h) => `<option value="${h}"${h === 80 ? ' selected' : ''}>${h} mm${h === 80 ? '（抓取高度）' : ''}</option>`).join('') + '<option value="all">全部层</option>';
+function colorWorkspace() {   // keeps only the chosen height layer (or all), coloured by normalised manipulability
+  const lo = new THREE.Color(css('--cool')), hi = new THREE.Color(css('--accent')), layer = $('wsLayer').value, c = new THREE.Color(); let n = 0;
+  WS.pts.forEach((p) => { if (layer !== 'all' && Math.abs(p[1] - +layer) > 1) return;
+    wsPos[3 * n] = p[0] / 1000; wsPos[3 * n + 1] = p[1] / 1000; wsPos[3 * n + 2] = p[2] / 1000;
+    c.copy(lo).lerp(hi, p[3] / 1000); wsCol[3 * n] = c.r; wsCol[3 * n + 1] = c.g; wsCol[3 * n + 2] = c.b; n++; });
+  wsGeo.setDrawRange(0, n); wsGeo.attributes.position.needsUpdate = true; wsGeo.attributes.color.needsUpdate = true;
+  wsCloud.material.size = layer === 'all' ? 0.005 : 0.009; $('wsCount').textContent = n.toLocaleString() + ' 点';
+}
+$('wsLayer').addEventListener('change', colorWorkspace);
+
+/* IK target marker */
+const target = new THREE.Group(); target.visible = false; scene.add(target);
+const tgtBall = new THREE.Mesh(new THREE.SphereGeometry(0.012, 24, 16), new THREE.MeshStandardMaterial({ color: 0x5fae14, emissive: 0x2f5a08, emissiveIntensity: 0.5 }));
+const tgtRing = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.0025, 8, 48), new THREE.MeshBasicMaterial({ color: 0x5fae14 })); tgtRing.rotation.x = Math.PI / 2;
+const stemGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, -1, 0)]);
+const tgtStem = new THREE.Line(stemGeo, new THREE.LineDashedMaterial({ color: 0x5fae14, dashSize: 0.01, gapSize: 0.008 }));
+target.add(tgtBall, tgtRing, tgtStem);
+
+/* ---------- robot rig ---------- */
+const root = new THREE.Group(); scene.add(root);
+function makeRig(r) {
+  const G = []; let parent = r, prev = [0, 0, 0];
+  D.joints.forEach((j, i) => { const g = new THREE.Group(); g.position.set(j.origin[0] - prev[0], j.origin[1] - prev[1], j.origin[2] - prev[2]);
+    g.userData.joint = i; g.userData.axis = new THREE.Vector3().fromArray(j.axis); parent.add(g); G.push(g); parent = g; prev = j.origin; });
+  const piv = {}; LINKS.forEach((k, i) => { const g = new THREE.Group(); g.position.set(D.gripper.pins[i][0], D.gripper.pins[i][1], 0); g.userData.pivot = k; G[5].add(g); piv[k] = g; });
+  const fing = { p: new THREE.Group(), n: new THREE.Group() }; fing.p.userData.finger = 'p'; fing.n.userData.finger = 'n'; G[5].add(fing.p); G[5].add(fing.n);
+  return { G, piv, fing };
+}
+function rigOf(obj) {   // re-find the groups of a cloned rig by their userData marks
+  const G = [], piv = {}, fing = {}; obj.traverse((o) => { if (o.userData.joint !== undefined) G[o.userData.joint] = o; if (o.userData.pivot) piv[o.userData.pivot] = o; if (o.userData.finger) fing[o.userData.finger] = o; });
+  return { G, piv, fing };
+}
+function poseRig(rig, q, d) {
+  q.forEach((v, i) => rig.G[i].quaternion.setFromAxisAngle(rig.G[i].userData.axis, v * deg));
+  const L = D.gripper.L, p0 = D.gripper.phi0, dx = L * (Math.cos(p0 + d) - Math.cos(p0)), dy = L * (Math.sin(p0 + d) - Math.sin(p0));
+  rig.piv.grip_link_ap.rotation.z = d; rig.piv.grip_link_bp.rotation.z = d; rig.piv.grip_link_an.rotation.z = -d; rig.piv.grip_link_bn.rotation.z = -d;
+  rig.fing.p.position.set(dx, dy, 0); rig.fing.n.position.set(dx, -dy, 0); return 18 + 2000 * dy;
+}
+const rig = makeRig(root), G = rig.G;
+const tcpMark = new THREE.Object3D(); tcpMark.position.fromArray(D.tcpOffset); G[5].add(tcpMark);
+const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+const parts = {}; let ready = false;
+const bin = Uint8Array.from(atob(window.ROBOT_GLB_B64), (c) => c.charCodeAt(0));
+new THREE.GLTFLoader().parse(bin.buffer, '', (gltf) => {
+  D.parts.forEach((p) => {
+    const o = gltf.scene.getObjectByName(p.key + '-1'); if (!o) return;
+    o.parent.remove(o); o.position.set(0, 0, 0); o.quaternion.identity();
+    const meshes = [];
+    o.traverse((m) => { if (m.isMesh) {
+      const mat = new THREE.MeshStandardMaterial({ color: m.material.color.clone(), roughness: 0.45, metalness: 0.1, envMapIntensity: 0.9 });
+      const hsl = {}; mat.color.getHSL(hsl);
+      if (hsl.s < 0.12 && hsl.l > 0.25) { mat.metalness = 0.75; mat.roughness = 0.28; }      // silver: brushed aluminium
+      else if (hsl.l < 0.12) { mat.metalness = 0.3; mat.roughness = 0.5; }                   // black motors
+      m.material = mat; m.castShadow = true; m.receiveShadow = true; m.userData.key = p.key; meshes.push(m); } });
+    let parent = p.body === 0 ? root : G[Math.min(p.body, 6) - 1];
+    const li = LINKS.indexOf(p.key);
+    if (li >= 0) { parent = rig.piv[p.key]; o.position.set(-D.gripper.pins[li][0], -D.gripper.pins[li][1], 0); }
+    if (p.body === 9) parent = rig.fing.p; if (p.body === 10) parent = rig.fing.n;
+    parent.add(o); o.userData.base = o.position.clone(); parts[p.key] = { p, o, meshes };
+  });
+  root.updateMatrixWorld(true);
+  Object.values(parts).forEach((r) => { const b = new THREE.Box3().setFromObject(r.o); const c = b.getCenter(new THREE.Vector3());
+    const bi = Math.min(r.p.body, 6), org = new THREE.Vector3().fromArray(bi ? D.joints[bi - 1].origin : [0, 0, 0]);
+    const d = c.clone().sub(org).multiplyScalar(1.2).add(new THREE.Vector3(0.06 * bi, 0.045 * bi, 0));
+    if (MOTOR[r.p.key] !== undefined) { const ax = new THREE.Vector3().fromArray(D.joints[MOTOR[r.p.key]].axis); d.addScaledVector(ax, 0.11 * (Math.sign(c.clone().sub(org).dot(ax)) || 1)); }
+    if (r.p.body === 0) d.set(0, -0.06, 0);
+    r.center = c; r.dir = d; r.size = b.getSize(new THREE.Vector3()); });
+  buildTile(); buildGhosts(); loading.hidden = true; ready = true; select('m2'); setTime(0); applyPose(); colorWorkspace();
+}, (e) => { loading.textContent = '模型解析失败：' + e; });
+
+/* ---------- state ---------- */
+const state = { q: S.q[0].slice(), grip: 0, t: 0, playing: false, mode: 'manual', ctl: 'joint', view: 'asm', ex: 0.6, sel: null, labels: true,
+  ik: { p: [0.30, 0.18, -0.15], yaw: 0 } };
+function sample(t) {
+  const x = Math.max(0, Math.min(N - 1, t * rate)), i = Math.floor(x), j = Math.min(N - 1, i + 1), f = x - i, L = (a, b) => a + (b - a) * f;
+  return { q: S.q[i].map((v, k) => L(v, S.q[j][k])), tau: S.tau[i].map((v, k) => L(v, S.tau[j][k])), grip: L(S.grip[i], S.grip[j]), err: L(S.err[i], S.err[j]),
+    obj: [0, 1, 2].map((o) => { const a = S.obj[i].slice(7 * o, 7 * o + 7), b = S.obj[j].slice(7 * o, 7 * o + 7);
+      return { p: [L(a[0], b[0]), L(a[1], b[1]), L(a[2], b[2])], q: new THREE.Quaternion(a[3], a[4], a[5], a[6]).slerp(new THREE.Quaternion(b[3], b[4], b[5], b[6]), f) }; }) };
+}
+
+/* ---------- tree, inspector, chart ---------- */
+function renderTree(filter) {
+  const f = (filter || '').trim();
+  $('tree').innerHTML = GROUPS.map(([b, code, name]) => {
+    const items = D.parts.filter((p) => groupOf(p.body) === b && (!f || (p.name + p.key + p.desc).includes(f)));
+    if (!items.length) return '';
+    return `<div class="grp"><div class="grp-h"><span class="code">${code}</span>${name}</div>` + items.map((p) =>
+      `<button class="part" data-k="${p.key}" aria-pressed="${state.sel === p.key}">${p.name}<small>${(p.mass * 1000).toFixed(0)} g</small></button>`).join('') + '</div>';
+  }).join('') || '<p style="padding:0 14px;color:var(--muted)">没有匹配的零件。</p>';
+}
+$('tree').addEventListener('click', (e) => { const b = e.target.closest('.part'); if (b) select(b.dataset.k); });
+$('tree').addEventListener('dblclick', (e) => { const b = e.target.closest('.part'); if (b) focusPart(b.dataset.k); });
+$('q').addEventListener('input', (e) => renderTree(e.target.value));
+const jointOf = (p) => (MOTOR[p.key] !== undefined ? MOTOR[p.key] : p.body >= 7 ? -1 : p.body - 1);   // a motor shows the joint it drives; -1: gripper curve
+function select(k) {
+  state.sel = k; renderTree($('q').value);
+  const accent = new THREE.Color(css('--accent'));
+  const mark = (meshes, on) => meshes.forEach((m) => { m.material.emissive.set(on ? accent : 0x000000); m.material.emissiveIntensity = on ? 0.45 : 0; });
+  Object.values(parts).forEach((r) => mark(r.meshes, r.p.key === k)); Object.values(tileMap).forEach((r) => mark(r.meshes, r.key === k));
+  const p = D.parts.find((x) => x.key === k); if (!p) return;
+  $('iBody').textContent = BODY[p.body];
+  const j = jointOf(p), motor = MOTOR[k] !== undefined ? `<dt>电机力矩</dt><dd id="iTau">—</dd><dt>力矩上限</dt><dd>${D.joints[MOTOR[k]].tauMax.toFixed(3)} N·m</dd><dt>全程峰值</dt><dd>${D.summary.peakTau[MOTOR[k]].toFixed(3)} N·m</dd>` : '';
+  const cap = p.body === 0 ? '' : j >= 0 ? `<div class="chart"><div class="cap"><span>${D.joints[j].name} 角度（线）与 |τ|（面），整段任务</span><span id="chartNow"></span></div><canvas id="chart"></canvas></div>`
+    : `<div class="chart"><div class="cap"><span>夹爪齿垫间距，整段任务</span><span id="chartNow"></span></div><canvas id="chart"></canvas></div>`;
+  $('insp').innerHTML = `<h3>${p.name}</h3><p class="desc">${p.desc}</p>${cap}<dl class="kv"><dt>零件文件</dt><dd>${p.key}.SLDPRT</dd><dt>材料</dt><dd>${p.material}</dd>` +
+    `<dt>质量</dt><dd>${(p.mass * 1000).toFixed(1)} g</dd><dt>质心（本体系）</dt><dd>${p.com.map((v) => (v * 1000).toFixed(1)).join(', ')} mm</dd>${motor}</dl>`;
+  drawChart();
+}
+function drawChart() {
+  const cv = document.getElementById('chart'); if (!cv || !state.sel) return;
+  const p = D.parts.find((x) => x.key === state.sel), j = jointOf(p), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w) return; cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
+  const X = (t) => 4 + (w - 8) * t / tEnd, pad = 6;
+  g.strokeStyle = css('--line'); g.lineWidth = 1; [0.25, 0.5, 0.75].forEach((f) => { g.beginPath(); g.moveTo(4, pad + (h - 2 * pad) * f); g.lineTo(w - 4, pad + (h - 2 * pad) * f); g.stroke(); });
+  if (j >= 0) {
+    const tm = D.joints[j].tauMax, Yt = (v) => h - pad - (h - 2 * pad) * Math.min(1, Math.abs(v) / tm);
+    g.fillStyle = css('--accent-soft'); g.beginPath(); g.moveTo(X(0), h - pad); S.t.forEach((t, k) => g.lineTo(X(t), Yt(S.tau[k][j]))); g.lineTo(X(S.t[N - 1]), h - pad); g.closePath(); g.fill();
+    const qs = S.q.map((r) => r[j]), lo = Math.min(...qs) - 2, hi = Math.max(...qs) + 2, Yq = (v) => h - pad - (h - 2 * pad) * (v - lo) / (hi - lo);
+    g.strokeStyle = css('--fg'); g.lineWidth = 1.4; g.beginPath(); S.t.forEach((t, k) => (k ? g.lineTo(X(t), Yq(qs[k])) : g.moveTo(X(t), Yq(qs[k])))); g.stroke();
+    const s = sample(state.t); $('chartNow').textContent = `${s.q[j].toFixed(1)}° · ${Math.abs(s.tau[j]).toFixed(2)} N·m`;
+  } else {
+    const L = D.gripper.L, p0 = D.gripper.phi0, pad2 = (d) => 18 + 2000 * L * (Math.sin(p0 + d) - Math.sin(p0)), Y = (v) => h - pad - (h - 2 * pad) * (v - 16) / 24;
+    g.strokeStyle = css('--accent'); g.lineWidth = 1.6; g.beginPath(); S.t.forEach((t, k) => (k ? g.lineTo(X(t), Y(pad2(S.grip[k]))) : g.moveTo(X(t), Y(pad2(S.grip[k]))))); g.stroke();
+    $('chartNow').textContent = pad2(sample(state.t).grip).toFixed(1) + ' mm';
+  }
+  g.strokeStyle = css('--bad'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(state.t), 2); g.lineTo(X(state.t), h - 2); g.stroke();
+}
+
+/* ---------- joint panel ---------- */
+const sl = $('sliders');
+D.joints.forEach((j, i) => sl.insertAdjacentHTML('beforeend', `<div class="jrow"><b>${j.name}</b><input id="j${i}" type="range" min="${j.min}" max="${j.max}" step="0.1" aria-label="${j.name} 角度"><output id="jv${i}"></output></div>`));
+D.joints.forEach((j, i) => $('j' + i).addEventListener('input', (e) => { goManual(); state.q[i] = +e.target.value; applyPose(); }));
+$('g').addEventListener('input', (e) => { goManual(); state.grip = +e.target.value * deg; applyPose(); });
+function goManual() { if (state.playing) togglePlay(); state.mode = 'manual'; $('ctlMode').textContent = state.ctl === 'ik' ? '末端拖拽' : '手动'; }
+const preset = (q, g) => () => { goManual(); setTime(0); state.q = q.slice(); state.grip = g; applyPose(); };
+$('p-zero').onclick = preset([0, 0, 0, 0, 0, 0], 0);
+$('p-home').onclick = preset(S.q[0], 0);
+$('p-grasp').onclick = () => { playbackPose(D.task.tAttach[0]); goManual(); };
+$('p-place').onclick = () => { playbackPose(D.task.tDetach[0] + 0.45); goManual(); };
+
+/* ---------- IK panel ---------- */
+function setCtl(c) {
+  state.ctl = c; $('c-joint').setAttribute('aria-pressed', String(c === 'joint')); $('c-ik').setAttribute('aria-pressed', String(c === 'ik'));
+  $('jointPanel').hidden = c !== 'joint'; $('ikPanel').hidden = c !== 'ik'; target.visible = c === 'ik' && state.view !== 'tile';
+  goManual(); if (c === 'ik') { if (state.view !== 'asm') setView('asm'); takeCurrent(); }
+}
+$('c-joint').onclick = () => setCtl('joint'); $('c-ik').onclick = () => setCtl('ik');
+['ix', 'iy', 'iz', 'ip'].forEach((id, i) => $(id).addEventListener('input', (e) => { const v = +e.target.value; if (i < 3) state.ik.p[i] = v / 1000; else state.ik.yaw = v; solveIK(); }));
+function takeCurrent() { root.updateMatrixWorld(true); const v = tcpMark.getWorldPosition(new THREE.Vector3()); state.ik.p = [v.x, Math.max(0.08, v.y), v.z]; state.ik.yaw = 0; solveIK(); }
+$('ik-cur').onclick = takeCurrent;
+$('ik-rand').onclick = () => { const p = WS.pts[Math.floor(Math.random() * WS.pts.length)]; state.ik.p = [p[0] / 1000, p[1] / 1000, p[2] / 1000]; state.ik.yaw = 0; solveIK(); };
+$('ik-grasp').onclick = () => { state.ik.p = D.task && D.scene ? [0.30, 0.08, -0.15] : state.ik.p; state.ik.yaw = 0; solveIK(); };
+$('ikCheck').textContent = `与 MATLAB ik_6r 核对：${ikAgree} / ${WS.check.length} 个目标解一致，最大差 ${ikMaxDiff.toExponential(1)}°`;
+function solveIK() {
+  const p = state.ik.p, R = mul(ry(state.ik.yaw * deg), Rg);
+  [['ix', p[0]], ['iy', p[1]], ['iz', p[2]]].forEach(([id, v]) => { $(id).value = Math.round(v * 1000); $(id + 'v').textContent = (v * 1000).toFixed(0) + ' mm'; });
+  $('ip').value = state.ik.yaw; $('ipv').textContent = state.ik.yaw.toFixed(0) + '°';
+  target.position.set(p[0], p[1], p[2]); tgtStem.scale.set(1, p[1], 1); tgtStem.computeLineDistances();
+  const sols = ik(p, R), valid = [];
+  sols.forEach((q, i) => { if (q) { const c = limitsOk(q); if (c.all) valid.push({ q, i }); } });
+  const reachable = sols.filter(Boolean).length;
+  if (!valid.length) {
+    const st = $('ikStatus'); st.className = 'status bad';
+    st.textContent = reachable ? `几何可达（${reachable} 组解），但每组都违反关节限位、软限位或 S3` : '超出臂展：没有实数解';
+    $('ikInfo').textContent = ''; tgtBall.material.color.set(0xc43c35); tgtRing.material.color.set(0xc43c35); return;
+  }
+  const dist = (a) => Math.max(...a.map((v, k) => Math.abs(wrap((v - state.q[k]) * deg) / deg)));
+  valid.sort((a, b) => dist(a.q) - dist(b.q)); const best = valid[0];
+  state.q = best.q.slice(); applyPose();
+  const v = tcpMark.getWorldPosition(new THREE.Vector3()), e = Math.hypot(v.x - p[0], v.y - p[1], v.z - p[2]) * 1000;
+  const st = $('ikStatus'); st.className = 'status ok'; st.textContent = `可达：${valid.length} / ${reachable} 组解满足全部限制，采用 ${ROW(best.i)}`;
+  $('ikInfo').textContent = `三维模型回代 TCP 误差 ${e.toExponential(1)} mm`; tgtBall.material.color.set(0x5fae14); tgtRing.material.color.set(0x5fae14);
+}
+
+/* ---------- pose, checks, readouts ---------- */
+const vW = new THREE.Vector3(), vT = new THREE.Vector3();
+function applyPose() {
+  if (!ready) return;
+  const pad = poseRig(rig, state.q, state.grip); root.updateMatrixWorld(true);
+  state.q.forEach((v, i) => { $('j' + i).value = v; $('jv' + i).textContent = v.toFixed(1) + '°'; });
+  $('g').value = (state.grip / deg).toFixed(1); $('gv').textContent = pad.toFixed(1) + ' mm';
+  G[4].getWorldPosition(vW); tcpMark.getWorldPosition(vT);
+  const c = limitsOk(state.q);
+  $('checks').innerHTML = [['关节限位', c.inRange], ['腕心 ≥ 80 mm', c.w], ['TCP ≥ 80 mm', c.t], ['S3a', c.s3a], ['S3b', c.s3b]]
+    .map(([n, ok]) => `<span class="chk ${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✕'} ${n}</span>`).join('');
+  $('tcp').textContent = `TCP  X ${(vT.x * 1000).toFixed(1)}  Y ${(vT.y * 1000).toFixed(1)}  Z ${(vT.z * 1000).toFixed(1)} mm`;
+}
+D.joints.forEach((j, i) => $('meters').insertAdjacentHTML('beforeend', `<div class="m"><output id="tv${i}">0.00</output><div class="bar"><i id="tb${i}"></i></div>M${i + 1}</div>`));
+function setTime(t) {
+  state.t = Math.max(0, Math.min(tEnd, t)); const s = sample(state.t);
+  s.obj.forEach((o, k) => { objs[k].position.fromArray(o.p); objs[k].quaternion.copy(o.q); });
+  s.tau.forEach((v, i) => { $('tb' + i).style.height = (Math.min(1, Math.abs(v) / D.joints[i].tauMax) * 100).toFixed(1) + '%'; $('tv' + i).textContent = Math.abs(v).toFixed(2); });
+  const segs = D.task.segments, last = segs[segs.length - 1], k = segs.findIndex((g) => state.t >= g.t0 && state.t < g.t0 + g.T), g = segs[k < 0 ? segs.length - 1 : k];
+  $('phase').textContent = state.t <= 0 ? '待机' : state.t >= last.t0 + last.T ? '完成，保持初始位' : g.label;
+  $('phaseObj').textContent = g.obj ? `· 物体 ${g.obj} / 3` : '';
+  $('clock').textContent = `t = ${state.t.toFixed(2)} s / ${tEnd.toFixed(2)} s · TCP 误差 ${s.err.toFixed(3)} mm`;
+  $('head').style.left = (100 * state.t / tEnd) + '%';
+  const it = document.getElementById('iTau'); if (it && MOTOR[state.sel] !== undefined) it.textContent = Math.abs(s.tau[MOTOR[state.sel]]).toFixed(3) + ' N·m';
+  drawChart(); return s;
+}
+const track = $('track');
+D.task.segments.forEach((g) => { const cls = /夹取/.test(g.label) ? 'grip' : /释放/.test(g.label) ? 'rel' : /直线/.test(g.label) ? 'line' : 'move';
+  const i = document.createElement('i'); i.className = cls; i.style.width = (100 * g.T / tEnd) + '%'; i.title = g.label; track.insertBefore(i, $('head')); });
+const rest = document.createElement('i'); rest.className = 'move'; rest.style.flex = '1'; track.insertBefore(rest, $('head'));
+let scrub = false;
+const seekFromEvent = (e) => { const r = track.getBoundingClientRect(); playbackPose(tEnd * (e.clientX - r.left) / r.width); };
+track.addEventListener('pointerdown', (e) => { scrub = true; track.setPointerCapture(e.pointerId); seekFromEvent(e); });
+track.addEventListener('pointermove', (e) => { if (scrub) seekFromEvent(e); });
+track.addEventListener('pointerup', () => { scrub = false; });
+track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') playbackPose(state.t + 0.5); if (e.key === 'ArrowLeft') playbackPose(state.t - 0.5); });
+function playbackPose(t) { if (state.ctl === 'ik') setCtl('joint'); state.mode = 'replay'; $('ctlMode').textContent = '任务回放'; const s = setTime(t); state.q = s.q; state.grip = s.grip; applyPose(); }
+function togglePlay() {
+  state.playing = !state.playing; $('play').textContent = state.playing ? '❚❚ 暂停' : '▶ 播放任务';
+  if (state.playing) { if (state.t >= tEnd - 1e-3) state.t = 0; if (state.view !== 'asm') setView('asm'); playbackPose(state.t); }
+}
+$('play').onclick = togglePlay;
+
+/* ---------- views, section, ghosts ---------- */
+const tile = new THREE.Group(); tile.visible = false; scene.add(tile); const tileMap = {};
+let tileExtent = { w: 0.8, d: 0.6 };
+function buildTile() {
+  // each part in its own body frame, scaled to <= 100 mm, standing 2 mm above the table; shelf packing by the real
+  // footprint (list order, rows up to 820 mm wide, 35 mm gaps) so no two parts and no part and the table overlap
+  const items = D.parts.filter((p) => parts[p.key]).map((p) => {
+    const c = parts[p.key].o.clone(true); c.position.set(0, 0, 0); c.quaternion.identity(); c.updateMatrixWorld(true);
+    const meshes = []; c.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); meshes.push(m); } });
+    const b = new THREE.Box3().setFromObject(c), size = b.getSize(new THREE.Vector3()), ctr = b.getCenter(new THREE.Vector3());
+    const s = Math.min(1, 0.10 / Math.max(size.x, size.y, size.z)), holder = new THREE.Group();
+    c.position.set(-ctr.x, -b.min.y, -ctr.z); holder.add(c); holder.scale.setScalar(s);
+    return { p, holder, meshes, w: size.x * s, d: size.z * s, h: size.y * s };
+  });
+  const gap = 0.035, wMax = 0.82, rows = []; let row = [], rw = 0;
+  items.forEach((it) => { if (row.length && rw + it.w > wMax) { rows.push(row); row = []; rw = 0; } row.push(it); rw += it.w + gap; });
+  if (row.length) rows.push(row);
+  const depth = rows.map((r) => Math.max(...r.map((i) => i.d))), total = depth.reduce((a, b) => a + b, 0) + gap * (rows.length - 1);
+  let z = -total / 2, wAll = 0;
+  rows.forEach((r, ri) => { const width = r.reduce((a, i) => a + i.w, 0) + gap * (r.length - 1); let x = 0.2 - width / 2; wAll = Math.max(wAll, width);
+    r.forEach((i) => { i.holder.position.set(x + i.w / 2, 0.002, z + depth[ri] / 2); x += i.w + gap; tile.add(i.holder);
+      tileMap[i.p.key] = { key: i.p.key, name: i.p.name, meshes: i.meshes, holder: i.holder, d: i.d }; });
+    z += depth[ri] + gap; });
+  tileExtent = { w: wAll, d: total };
+}
+const ghosts = new THREE.Group(); ghosts.visible = false; scene.add(ghosts);
+function buildGhosts() {
+  const times = [...D.task.tAttach, ...D.task.tDetach].sort((a, b) => a - b);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x4f9a10, emissive: 0x2f5a08, emissiveIntensity: 0.35, transparent: true, opacity: 0.3, depthWrite: false, roughness: 0.6 });
+  times.forEach((t) => { const c = root.clone(true); c.traverse((m) => { if (m.isMesh) { m.visible = m.userData.key !== 'base' && m.userData.key !== 'turret';   // the fixed base would stack 6 times
+      m.material = mat; m.castShadow = false; m.receiveShadow = false; m.userData = {}; } });
+    const s = sample(t); poseRig(rigOf(c), s.q, s.grip); ghosts.add(c); });
+}
+function setView(v) {
+  state.view = v; ['asm', 'exp', 'tile'].forEach((m) => $('m-' + m).setAttribute('aria-pressed', String(m === v)));
+  root.visible = v !== 'tile'; fixtures.visible = v !== 'tile'; tile.visible = v === 'tile';
+  path.visible = v !== 'tile' && $('t-path').getAttribute('aria-pressed') === 'true';
+  ghosts.visible = v === 'asm' && $('t-ghost').getAttribute('aria-pressed') === 'true';
+  wsCloud.visible = v === 'asm' && $('t-ws').getAttribute('aria-pressed') === 'true'; target.visible = state.ctl === 'ik' && v !== 'tile';
+  $('explodeBox').hidden = v !== 'exp';
+  $('modeTitle').textContent = { asm: '整机', exp: '爆炸视图', tile: '零件平铺' }[v];
+  $('modeEyebrow').textContent = { asm: 'Assembly · 6 joints', exp: 'Exploded · zero pose', tile: 'All parts · scaled to fit, list order' }[v];
+  if (v === 'tile') { const r = Math.max(tileExtent.w, tileExtent.d * 1.4); flyTo(new THREE.Vector3(0.2, 1.05 * r + 0.1, 0.78 * r + 0.08), new THREE.Vector3(0.2, 0, 0.03)); }
+  else if (v === 'exp') { flyTo(new THREE.Vector3(1.45, 1.0, 1.55), new THREE.Vector3(0.42, 0.2, 0)); if (state.ctl === 'ik') setCtl('joint'); goManual(); setTime(0); state.q = [0, 0, 0, 0, 0, 0]; state.grip = 0; applyPose(); }
+  else resetView();
+  explodeTarget = v === 'exp' ? state.ex : 0;
+}
+let explodeNow = 0, explodeTarget = 0;
+$('m-asm').onclick = () => setView('asm'); $('m-exp').onclick = () => setView('exp'); $('m-tile').onclick = () => setView('tile');
+$('ex').addEventListener('input', (e) => { state.ex = +e.target.value; if (state.view === 'exp') explodeTarget = state.ex; });
+const togg = (id, fn) => $(id).addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); fn(on); });
+togg('t-lbl', (on) => { state.labels = on; if (!on) $('labels').innerHTML = ''; });
+togg('t-soft', (on) => { softPlane.visible = on; });
+togg('t-path', (on) => { path.visible = on && state.view !== 'tile'; });
+togg('t-ws', (on) => { wsCloud.visible = on && state.view === 'asm'; $('wsBox').hidden = !on; if (on && state.view !== 'asm') setView('asm'); });
+togg('t-ghost', (on) => { ghosts.visible = on && state.view === 'asm'; if (on && state.view !== 'asm') setView('asm'); });
+togg('t-cut', (on) => { $('cutBox').hidden = !on; const planes = on ? [cutPlane] : [];
+  Object.values(parts).forEach((r) => r.meshes.forEach((m) => { m.material.clippingPlanes = planes; m.material.clipShadows = true; m.material.side = on ? THREE.DoubleSide : THREE.FrontSide; m.material.needsUpdate = true; })); });
+$('cut').addEventListener('input', (e) => { cutPlane.constant = +e.target.value / 1000; $('cutv').textContent = e.target.value + ' mm'; });
+$('t-view').onclick = () => setView(state.view);
+
+/* ---------- picking, hover, drag target, focus ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null, drag = null, lastHover = 0;
+const setNdc = (e) => { const r = renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); return r; };
+const pool = () => (state.view === 'tile' ? Object.values(tileMap) : Object.values(parts)).flatMap((t) => t.meshes);
+function hitKey(e) { setNdc(e); const h = ray.intersectObjects(pool(), false)[0]; return h ? h.object.userData.key : null; }
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  down = [e.clientX, e.clientY];
+  if (state.ctl === 'ik' && target.visible) { setNdc(e); if (ray.intersectObject(tgtBall, false).length) {
+    drag = new THREE.Plane(new THREE.Vector3(0, 1, 0), -state.ik.p[1]); controls.enabled = false; renderer.domElement.setPointerCapture(e.pointerId); } }
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (drag) { setNdc(e); const v = new THREE.Vector3(); if (ray.ray.intersectPlane(drag, v)) { state.ik.p[0] = v.x; state.ik.p[2] = v.z; solveIK(); } return; }
+  const now = performance.now(); if (now - lastHover < 60) return; lastHover = now;
+  const k = hitKey(e), tip = $('tip');
+  if (k) { const p = D.parts.find((x) => x.key === k), r = renderer.domElement.getBoundingClientRect(); tip.textContent = p.name; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false; renderer.domElement.style.cursor = 'pointer'; }
+  else { tip.hidden = true; renderer.domElement.style.cursor = ''; }
+});
+renderer.domElement.addEventListener('pointerleave', () => { $('tip').hidden = true; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (drag) { drag = null; controls.enabled = true; return; }
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  const k = hitKey(e); if (k) select(k);
+});
+renderer.domElement.addEventListener('dblclick', (e) => { const k = hitKey(e); if (k) focusPart(k); });
+function focusPart(k) {
+  select(k); const list = state.view === 'tile' ? tileMap[k] && tileMap[k].meshes : parts[k] && parts[k].meshes; if (!list) return;
+  const b = new THREE.Box3(); list.forEach((m) => b.expandByObject(m)); const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.06, b.getSize(new THREE.Vector3()).length());
+  const dir = camera.position.clone().sub(controls.target).normalize(); flyTo(c.clone().addScaledVector(dir, r * 2.2), c);
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input, select, textarea')) return;
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  else if (e.key === '1') setView('asm'); else if (e.key === '2') setView('exp'); else if (e.key === '3') setView('tile');
+  else if (e.key === 'i' || e.key === 'I') setCtl(state.ctl === 'ik' ? 'joint' : 'ik');
+});
+
+/* ---------- loop ---------- */
+const lblPos = new THREE.Vector3();
+function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); drawChart(); }
+new ResizeObserver(resize).observe(host); resize();
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (state.playing) { const t = state.t + dt * +$('speed').value; playbackPose(t); if (t >= tEnd) togglePlay(); }
+  if (ready && Math.abs(explodeNow - explodeTarget) > 1e-4) {
+    explodeNow += (explodeTarget - explodeNow) * Math.min(1, dt * 8);
+    Object.values(parts).forEach((r) => r.o.position.copy(r.o.userData.base).addScaledVector(r.dir, explodeNow));
+  }
+  if (fly) { fly.k = Math.min(1, fly.k + dt / 0.6); const s = fly.k * fly.k * (3 - 2 * fly.k);
+    camera.position.lerpVectors(fly.p0, fly.p1, s); controls.target.lerpVectors(fly.t0, fly.t1, s); if (fly.k >= 1) fly = null; }
+  if (target.visible) tgtRing.rotation.z += dt * 1.2;
+  controls.update(); renderer.render(scene, camera);
+  if (ready && state.labels && state.view !== 'tile') {
+    const r = renderer.domElement.getBoundingClientRect(); let html = '';
+    const put = (txt) => { lblPos.project(camera); if (lblPos.z < 1) html += `<span class="lbl" style="left:${((lblPos.x + 1) / 2 * r.width).toFixed(0)}px;top:${((1 - lblPos.y) / 2 * r.height).toFixed(0)}px">${txt}</span>`; };
+    G.forEach((g, i) => { g.getWorldPosition(lblPos); put(`J${i + 1} ${state.q[i].toFixed(0)}°`); });
+    tcpMark.getWorldPosition(lblPos); put('TCP');
+    $('labels').innerHTML = html;
+  } else if (ready && state.view === 'tile') {   // part names in front of each laid-out part
+    const r = renderer.domElement.getBoundingClientRect(); let html = '';
+    Object.values(tileMap).forEach((t) => { lblPos.copy(t.holder.position); lblPos.z += t.d / 2 + 0.012; lblPos.project(camera);
+      if (lblPos.z < 1) html += `<span class="lbl small${t.key === state.sel ? ' on' : ''}" style="left:${((lblPos.x + 1) / 2 * r.width).toFixed(0)}px;top:${((1 - lblPos.y) / 2 * r.height + 14).toFixed(0)}px">${t.name}</span>`; });
+    $('labels').innerHTML = html;
+  } else if ($('labels').innerHTML) $('labels').innerHTML = '';
+  requestAnimationFrame(frame);
+}
+applyTheme();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+renderTree('');
+requestAnimationFrame(frame);
+})();
+</script>

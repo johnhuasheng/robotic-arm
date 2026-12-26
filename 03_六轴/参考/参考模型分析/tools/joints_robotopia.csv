@@ -1,0 +1,12 @@
+joint,px,py,pz,dx,dy,dz,source
+J1,-180.299,315.641,-204.781,0,0.9999,-0.014,robotopia_mates.txt Concentrico2 base-1/snodo centrale-1 (r200)
+J2,-554.976,692.346,-501.435,0.8368,-0.0076,-0.5475,robotopia_mates.txt Concentrico3 snodo centrale-1/tronco-1 (r120)
+J3,-504.179,1623.714,-962.864,0.8368,-0.0076,-0.5475,robotopia_mates.txt Concentrico5 tronco-1/snodo alto-1 (r35)
+J4,-758.042,1802.19,-1108.618,-0.5298,-0.2634,-0.8062,robotopia_mates.txt Concentrico8 snodo alto-1/becco-1 (r75)
+J5,-1478.035,1370.991,-2144.324,0.1997,0.8851,-0.4204,robotopia_mates.txt Concentrico11 becco_2-1/testina-1 (r35)
+J6,-1563.156,1478.756,-2171.969,-0.9555,0.271,0.1166,robotopia_mates.txt Concentrico12 testina-1/utensile-1 (r42.9); point = flange contact face
+LinkA,-113.979,764.305,-464.039,-0.8368,0.0076,0.5475,robotopia_mates.txt Concentrico6 crank pin connessione per asse alto-1/asse snodi-1
+LinkB,-486.955,1859.453,-695.066,0.8368,-0.0076,-0.5475,robotopia_mates.txt Concentrico7 rocker pin snodo alto-1/asse snodi-1
+M1,-152.926,483.631,8.144,0,0.9999,-0.014,robotopia_mates.txt Coincidente22 motore-1 on snodo centrale-1 (r60)
+M2,-632.59,1897.454,-688.804,0.5298,0.2634,0.8062,robotopia_mates.txt Coincidente24 motore-2 on snodo alto-1 (r60)
+M3,-1496.272,1459.784,-2180.132,-0.9555,0.271,0.1166,robotopia_mates.txt Concentrico13 motore per testa-2 on testina-1 (r60)

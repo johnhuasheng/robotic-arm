@@ -1,0 +1,42 @@
+2R stage1 actual-run report 2026-10-29 14:20:17
+Angles: q1 from +X, q2 relative, CCW+. Gravity [0 -9.81 0].
+A criterion <0.1% each joint; B drift <1e-5. No threshold relaxation.
+File Solid: STEP geometry for visuals; Custom inertia entirely from massprops_table.csv.
+Mass kg, COM m, COM inertia kg*m^2. Simscape products=-[SW_Iyz SW_Izx SW_Ixy].
+
+Random seed=20261029, uniform-area targets=1000
+IK q2-positive branch maximum round-trip error=2.26815094483968e-16 m
+IK q2-negative branch maximum round-trip error=2.83052443350184e-16 m
+rigidBodyTree vs analytic FK maximum XY error=1.99059518868339e-16 m
+rigidBodyTree end Z=0.01m maximum error=1.73472347597681e-18 m
+det(J)=L1*L2*sin(q2), singular at q2=0,+/-pi.
+Branch naming is relative to shoulder-target ray: +q2 elbow below ray, -q2 above ray.
+KINEMATICS_STATUS=PASS
+
+
+A: static gravity torque; applied actuation torque to hold pose
+mp=0.0 kg
+q=[0,0] deg; tau_sim=[0.942870397578,0.188043636332]; tau_analytic=[0.942870397578,0.188043636332] N*m; errors=[1.1774927153e-14,0] %
+q=[30,-45] deg; tau_sim=[0.835335355498,0.181636204803]; tau_analytic=[0.835335355498,0.181636204803] N*m; errors=[2.65814925064e-14,1.52808607985e-14] %
+q=[-60,30] deg; tau_sim=[0.540263946707,0.162850566084]; tau_analytic=[0.540263946707,0.162850566084] N*m; errors=[4.10992823561e-14,0] %
+q=[120,-60] deg; tau_sim=[-0.283391562457,0.0940218181661]; tau_analytic=[-0.283391562457,0.0940218181661] N*m; errors=[1.95881453738e-14,0] %
+q=[-120,75] deg; tau_sim=[-0.244446450214,0.13296693041]; tau_analytic=[-0.244446450214,0.13296693041] N*m; errors=[1.13544604928e-14,2.08740440425e-14] %
+mp=0.3 kg
+q=[0,0] deg; tau_sim=[2.26722039758,0.776643636332]; tau_analytic=[2.26722039758,0.776643636332] N*m; errors=[1.95873859606e-14,0] %
+q=[30,-45] deg; tau_sim=[2.04105748769,0.750180146156]; tau_analytic=[2.04105748769,0.750180146156] N*m; errors=[0,1.47994189171e-14] %
+q=[-60,30] deg; tau_sim=[1.41788149937,0.672593118751]; tau_analytic=[1.41788149937,0.672593118751] N*m; errors=[6.2641230603e-14,0] %
+q=[120,-60] deg; tau_sim=[-0.356966562457,0.388321818166]; tau_analytic=[-0.356966562457,0.388321818166] N*m; errors=[3.11015972192e-14,0] %
+q=[-120,75] deg; tau_sim=[-0.196118398807,0.549169981816]; tau_analytic=[-0.196118398807,0.549169981816] N*m; errors=[8.49147528772e-14,2.0216382202e-14] %
+A maximum relative error=8.49147528772e-14 %
+A_PASS=1
+
+B: mp=0.3kg, q0=[30 -45]deg, dq0=0, actual end=5 s; samples=11792
+V zero at shoulder Y=0; E0=0.544278216282586 J; denominator abs(E0), no baseline shifting.
+B maximum relative energy drift=5.63312739331643e-08; threshold <1e-5; B_PASS=1
+
+C small: duration=5 s, max |q_sim-q_ode|=[6.04338801224e-12 1.42677154813e-11] rad, max |dq_sim-dq_ode|=[1.02385100398e-10 2.65347022133e-10] rad/s
+
+C large: duration=1 s, max |q_sim-q_ode|=[3.02324099088e-09 2.51701193221e-09] rad, max |dq_sim-dq_ode|=[3.66802606067e-08 7.65473355813e-08] rad/s
+Large-amplitude double-pendulum motion can be chaotic and amplify small model/integration differences; compare only first 1s as requested. No trajectory-specific chaos proof claimed.
+
+STAGE1_DYNAMICS=PASS

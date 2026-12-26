@@ -1,0 +1,11 @@
+Case1 controller=1 mp=0.0 samples=6055 CSV_residual=3.60822483003176e-16 torque_law_residual=0
+Case2 controller=1 mp=0.3 samples=6036 CSV_residual=1.55431223447522e-15 torque_law_residual=0
+Case3 controller=1 mp=0.6 samples=6032 CSV_residual=2.22044604925031e-15 torque_law_residual=0
+Case4 controller=2 mp=0.0 samples=6073 CSV_residual=3.77475828372553e-15 torque_law_residual=0
+Case5 controller=2 mp=0.3 samples=6020 CSV_residual=4.44089209850063e-15 torque_law_residual=0
+Case6 controller=2 mp=0.6 samples=6029 CSV_residual=1.33226762955019e-15 torque_law_residual=0
+Common fixed gains verified; actual recorded torque laws checked for all six cases.
+Custom inertia matches phase1 CSV; torque-input joints; no Saturation blocks.
+Max CSV residual=4.44089209850063e-15; max actual control-law residual=0 N*m
+AUDIT_STAGE2_NUMERICS=PASS
+Animation visual acceptance: see video_export.txt; not included in numeric PASS.

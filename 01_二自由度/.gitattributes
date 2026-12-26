@@ -1,0 +1,2 @@
+# The diagnostic backup is raw evidence, even though most bytes are text.
+LOG_legacy_bytes.bin -text

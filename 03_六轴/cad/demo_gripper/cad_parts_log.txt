@@ -1,0 +1,40 @@
+﻿SW 33.5.0  2026-11-02T00:32:09
+aluminium: 6061 合金 rho=2700 db=c:\sw2025\sw\solidworks\lang\chinese-simplified\sldmaterials\solidworks materials.sldmat
+motor steel: AISI 1020 rho=7900 db=c:\sw2025\sw\solidworks\lang\chinese-simplified\sldmaterials\solidworks materials.sldmat
+grip_palm: plane normal signs X/Y/Z = 1/1/1
+grip_palm: colour 0.227450980392157,0.243137254901961,0.266666666666667,0.45
+grip_palm: features=16 bbox_mm=(70,-25,-22)-(104,25,22) expected max dev=0.000 mm
+grip_palm: mass=0.1438 kg density=2700 saved
+grip_link_ap: plane normal signs X/Y/Z = 1/1/1
+grip_link_ap: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+grip_link_ap: features=3 bbox_mm=(86,2,16)-(124,20,20) expected max dev=0.000 mm
+grip_link_ap: mass=0.0029 kg density=2700 saved
+grip_link_bp: plane normal signs X/Y/Z = 1/1/1
+grip_link_bp: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+grip_link_bp: features=3 bbox_mm=(96,2,-20)-(134,20,-16) expected max dev=0.000 mm
+grip_link_bp: mass=0.0029 kg density=2700 saved
+grip_link_an: plane normal signs X/Y/Z = 1/1/1
+grip_link_an: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+grip_link_an: features=3 bbox_mm=(86,-20,16)-(124,-2,20) expected max dev=0.000 mm
+grip_link_an: mass=0.0029 kg density=2700 saved
+grip_link_bn: plane normal signs X/Y/Z = 1/1/1
+grip_link_bn: colour 0.650980392156863,0.674509803921569,0.705882352941177,0.9
+grip_link_bn: features=3 bbox_mm=(96,-20,-20)-(134,-2,-16) expected max dev=0.000 mm
+grip_link_bn: mass=0.0029 kg density=2700 saved
+grip_finger_p: plane normal signs X/Y/Z = 1/1/1
+grip_finger_p: colour 0.227450980392157,0.243137254901961,0.266666666666667,0.45
+grip_finger_p: features=7 bbox_mm=(112,12,-21.5)-(165,24,21.5) expected max dev=0.000 mm
+grip_finger_p: mass=0.0290 kg density=2700 saved
+grip_finger_n: plane normal signs X/Y/Z = 1/1/1
+grip_finger_n: colour 0.227450980392157,0.243137254901961,0.266666666666667,0.45
+grip_finger_n: features=7 bbox_mm=(112,-24,-21.5)-(165,-12,21.5) expected max dev=0.000 mm
+grip_finger_n: mass=0.0290 kg density=2700 saved
+grip_pad_p: plane normal signs X/Y/Z = 1/1/1
+grip_pad_p: colour 0.47843137254902,0.83921568627451,0.117647058823529,0.6
+grip_pad_p: features=1 bbox_mm=(138,9,-8)-(163,12,8) expected max dev=0.000 mm
+grip_pad_p: mass=0.0026 kg density=2700 saved
+grip_pad_n: plane normal signs X/Y/Z = 1/1/1
+grip_pad_n: colour 0.47843137254902,0.83921568627451,0.117647058823529,0.6
+grip_pad_n: features=1 bbox_mm=(138,-12,-8)-(163,-9,8) expected max dev=0.000 mm
+grip_pad_n: mass=0.0026 kg density=2700 saved
+ALL PARTS OK

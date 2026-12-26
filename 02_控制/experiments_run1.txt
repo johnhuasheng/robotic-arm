@@ -1,0 +1,12 @@
+CONTROL_BUILD=PASS; source copied, two torque inputs, q/dq feedback, switchable C1/C2
+{错误使用 assert
+Simulink reference FK error >=1e-9m.
+
+出错 run_experiments (第 21 行)
+  assert(maxFK<1e-9,'Stage2:AcceptanceStop','Simulink reference FK error >=1e-9m.');
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+[警告: 无法关闭模型 'arm2_ctrl'，因为它已更改。要保存更改，请使用 close_system('arm2_ctrl',1)。要放弃更改，请使用 close_system('arm2_ctrl',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 

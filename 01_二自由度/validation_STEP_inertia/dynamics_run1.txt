@@ -1,0 +1,8 @@
+VALIDATION_A=PASS max error=0.0101978967865 %
+{错误使用 verify_dynamics>verify_B (第 90 行)
+B FAILED: energy relative drift 0.000300905028193 >=1e-5. User confirmation required; C not run.
+
+出错 verify_dynamics (第 11 行)
+ verify_B();
+ ^^^^^^^^^^
+} 

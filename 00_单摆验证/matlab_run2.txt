@@ -1,0 +1,48 @@
+                    m: 0.1917
+                    d: 0.1000
+                  com: [0.1000 0 0]
+                   Ic: [1.6167e-05 9.0756e-04 9.2053e-04]
+                   Ip: 0.0028
+                   T0: 0.7718
+                  rho: 2700
+                    g: 9.8100
+                 sw_m: 0.1917
+               sw_com: [0.1000 7.3077e-19 -2.9128e-21]
+                sw_Ic: [1.6167e-05 9.0756e-04 9.2053e-04]
+                sw_Ip: 0.0028
+       mass_error_pct: 2.1720e-13
+        com_error_pct: 7.3078e-16
+    inertia_error_pct: [2.7245e-13 4.7785e-14 4.7112e-14]
+      pivot_error_pct: 9.1707e-14
+
+Joint ports before/after sensor:
+      Inport: []
+     Outport: []
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: 471.0001
+       RConn: 472.0001
+    Ifaction: []
+       Reset: []
+       Event: []
+
+      Inport: []
+     Outport: []
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: 471.0001
+       RConn: [472.0001 473.0001]
+    Ifaction: []
+       Reset: []
+       Event: []
+
+MODEL COMPILED SUCCESSFULLY
+{错误使用 assert
+CAD dynamics disagree with analytic inertia.
+
+出错 build_pendulum (第 108 行)
+ assert(err<1,'Period error exceeds 1%%.'); assert(ode_error<1e-5,'CAD dynamics disagree with analytic inertia.');
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

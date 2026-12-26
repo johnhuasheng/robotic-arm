@@ -1,0 +1,8 @@
+Element not found. (Exception from HRESULT: 0x8002802B (TYPE_E_ELEMENTNOTFOUND))
+At C:\Users\HJK\Desktop\机器人期末作业\env_probe.ps1:7 char:3
++   $sw.Visible = $true
++   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], COMException
+    + FullyQualifiedErrorId : System.Runtime.InteropServices.COMException
+ 
+

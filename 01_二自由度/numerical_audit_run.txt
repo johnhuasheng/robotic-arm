@@ -1,0 +1,7 @@
+{错误使用 jsondecode
+第 1 行、第 1 列存在 JSON 语法错误(字符 1): 需要值，但找到的是 '﻿'。
+
+出错 audit_stage1 (第 20 行)
+manifest=jsondecode(fileread(fullfile('validation_STEP_inertia','manifest.json')));
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

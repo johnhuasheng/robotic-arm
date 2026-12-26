@@ -1,0 +1,11 @@
+PREVIEW_READY: actual Mechanics Explorer for arm2, q=[30 -45] deg, mp=0.3kg.
+{错误使用 <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('export_control_video', 'C:\Users\HJK\Desktop\机器人期末作业\02_控制\export_control_video.m', 10)" style="font-weight:bold">export_control_video</a> (<a href="matlab: opentoline('C:\Users\HJK\Desktop\机器人期末作业\02_控制\export_control_video.m',10,0)">第 10 行</a>)
+Multibody Explorer is not open for the specified model. Ensure the model
+contains Simscape Multibody blocks, the Multibody Explorer is enabled in
+the Model Configuration Parameters window, and the simulation has finished.
+} 
+ --------------diary off; diary('video_desktop_console2.txt'); export_control_video('prepare'); diary off-----------
+                     ↑
+{无效表达式。请检查缺失的乘法运算符、缺失或不对称的分隔符或者其他语法错误。要构造矩阵，请使用
+方括号而不是圆括号。
+} 

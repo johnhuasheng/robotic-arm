@@ -1,0 +1,165 @@
+                    m: 0.1917
+                    d: 0.1000
+                  com: [0.1000 0 0]
+                   Ic: [1.6167e-05 9.0756e-04 9.2053e-04]
+                   Ip: 0.0028
+                   T0: 0.7718
+                  rho: 2700
+                    g: 9.8100
+                 sw_m: 0.1917
+               sw_com: [0.1000 7.4568e-19 -2.9128e-21]
+                sw_Ic: [1.6167e-05 9.0756e-04 9.2053e-04]
+                sw_Ip: 0.0028
+       mass_error_pct: 2.1720e-13
+        com_error_pct: 7.4569e-16
+    inertia_error_pct: [2.7245e-13 4.7785e-14 4.7112e-14]
+      pivot_error_pct: 9.1707e-14
+
+[警告: The model name 'pendulum' is shadowing another name in the MATLAB workspace or path. Type "which -all pendulum" at the command line to find the other uses of this name. You
+should change the name of the model to avoid problems.] 
+[> 位置：build_pendulum (第 10 行)] 
+Joint ports before/after sensor:
+      Inport: []
+     Outport: []
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: 471.0001
+       RConn: 472.0001
+    Ifaction: []
+       Reset: []
+       Event: []
+
+      Inport: []
+     Outport: []
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: 471.0001
+       RConn: [472.0001 473.0001]
+    Ifaction: []
+       Reset: []
+       Event: []
+
+MODEL COMPILED SUCCESSFULLY
+SIMULATION PASS: Tsim=0.772189515455 s, T0=0.7718096149 s, error=0.0492220553 %
+MATLAB 24.2.0.2712019 (R2024b)
+       Name: 'Robotics System Toolbox'
+    Version: '24.2'
+    Release: '(R2024b)'
+       Date: '21-Jun-2024'
+
+rigidBodyTree instantiated, NumBodies=0
+
+BLOCK sm_lib/Joints/Revolute Joint
+JointMode=Normal
+CompositeWrenchDir=FollowerOnBase
+CompositeWrenchFrame=BaseFrame
+SenseConstraintForce=off
+SenseConstraintTorque=off
+SenseTotalForce=off
+SenseTotalTorque=off
+PositionTargetSpecify=off
+PositionTargetPriority=High
+PositionTargetValue=0
+PositionTargetValue_conf=compiletime
+PositionTargetValueUnits=deg
+VelocityTargetSpecify=off
+VelocityTargetPriority=High
+VelocityTargetValue=0
+VelocityTargetValue_conf=compiletime
+VelocityTargetValueUnits=deg/s
+EquilibriumPosition=0
+EquilibriumPosition_conf=compiletime
+EquilibriumPositionUnits=deg
+SpringStiffness=0
+SpringStiffness_conf=compiletime
+SpringStiffnessUnits=N*m/deg
+DampingCoefficient=0
+DampingCoefficient_conf=compiletime
+DampingCoefficientUnits=N*m/(deg/s)
+LowerLimitSpecify=off
+LowerLimitBound=-90
+LowerLimitBound_conf=compiletime
+LowerLimitBoundUnits=deg
+LowerLimitStiffness=1e4
+LowerLimitStiffness_conf=compiletime
+LowerLimitStiffnessUnits=N*m/deg
+LowerLimitDamping=10
+LowerLimitDamping_conf=compiletime
+LowerLimitDampingUnits=N*m/(deg/s)
+LowerLimitTransitionRegionWidth=0.1
+LowerLimitTransitionRegionWidth_conf=compiletime
+LowerLimitTransitionRegionWidthUnits=deg
+UpperLimitSpecify=off
+UpperLimitBound=90
+UpperLimitBound_conf=compiletime
+UpperLimitBoundUnits=deg
+UpperLimitStiffness=1e4
+UpperLimitStiffness_conf=compiletime
+UpperLimitStiffnessUnits=N*m/deg
+UpperLimitDamping=10
+UpperLimitDamping_conf=compiletime
+UpperLimitDampingUnits=N*m/(deg/s)
+UpperLimitTransitionRegionWidth=0.1
+UpperLimitTransitionRegionWidth_conf=compiletime
+UpperLimitTransitionRegionWidthUnits=deg
+TorqueActuationMode=NoTorque
+MotionActuationMode=ComputedMotion
+SensePosition=off
+SenseVelocity=off
+SenseAcceleration=off
+SenseTorqueForce=off
+SenseLowerLimitTorqueForce=off
+SenseUpperLimitTorqueForce=off
+BlockFunction=simmechanics.library.joints.revolute_joint
+
+BLOCK nesl_utility/Simulink-PS Converter
+PhysicalDomain=network_engine_domain
+SubClassName=ps_input
+LeftPortType=input
+RightPortType=output
+PseudoPeriodic=off
+Frequencies=[]
+NoiseDistribution=none
+NoiseParameters=[]
+Unit=1
+AffineConversion=off
+FilteringAndDerivatives=provide
+SimscapeFilterOrder=1
+InputFilterTimeConstant=0.001
+UdotUserProvided=0
+
+BLOCK sm_lib/Body Elements/Inertia
+InertiaType=PointMass
+Mass=1
+Mass_conf=compiletime
+MassUnits=kg
+CenterOfMass=[0 0 0]
+CenterOfMass_conf=compiletime
+CenterOfMassUnits=m
+MomentsOfInertia=[1 1 1]
+MomentsOfInertia_conf=compiletime
+MomentsOfInertiaUnits=kg*m^2
+ProductsOfInertia=[0 0 0]
+ProductsOfInertia_conf=compiletime
+ProductsOfInertiaUnits=kg*m^2
+GraphicType=Marker
+MarkerShape=Inertia
+MarkerSize=20
+MarkerSize_conf=compiletime
+GraphicVisPropType=SimpleVisualProperties
+GraphicDiffuseColor=[0.5 0.5 0.5]
+GraphicDiffuseColor_conf=compiletime
+GraphicOpacity=1
+GraphicOpacity_conf=compiletime
+GraphicSpecularColor=[0.5 0.5 0.5 1.0]
+GraphicSpecularColor_conf=compiletime
+GraphicAmbientColor=[0.15 0.15 0.15 1.0]
+GraphicAmbientColor_conf=compiletime
+GraphicEmissiveColor=[0.0 0.0 0.0 1.0]
+GraphicEmissiveColor_conf=compiletime
+GraphicShininess=75
+GraphicShininess_conf=compiletime
+BlockFunction=simmechanics.library.body_elements.inertia
+STAGE1_ENVIRONMENT=PASS

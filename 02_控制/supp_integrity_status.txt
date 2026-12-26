@@ -1,0 +1,5 @@
+﻿SUPPLEMENT_SOURCE_INTEGRITY=PASS
+Baseline files=229
+Identical=227
+Only changed=02_控制/CONTROL.md, 02_控制/LOG.md
+CONTROL original prefix preserved exactly as text.

@@ -1,0 +1,9 @@
+READ-ONLY DIAGNOSIS OF EXISTING DATA. No new simulation. B remains FAILED.
+mp=0.0: analytic A=0.0769446239802367 kg*m, static torque inferred A=0.0769511717915443, difference=0.00850977101298 %
+mp=0.0: analytic B=0.0191685663947298 kg*m, static torque inferred B=0.0191703125553098, difference=0.00910950012658 %
+mp=0.3: analytic A=0.151944623980237 kg*m, static torque inferred A=0.151951171791544, difference=0.00430934055842 %
+mp=0.3: analytic B=0.0791685663947298 kg*m, static torque inferred B=0.0791703125553098, difference=0.00220562359474 %
+B peak drift=0.000300905028192784 at t=3.57135620109 s; E0=0.544278216282586 J; E_at_peak=0.544114440230571 J
+Integrator settings: ode15s, RelTol1e-10, AbsTol1e-12, MaxStep0.0005s.
+Inference: reproducible static torque coefficient differences exist even without motion; CAD-derived physical properties differ from SW reference at about 1e-4 relative. This supports a model-property mismatch as a contributor, but does not prove the energy error is entirely caused by it.
+Next steps require user confirmation: read File Solid derived mass/COM/inertia; compare with SW, and isolate integration error without relaxing 1e-5. Alternative: explicitly use SW mass/COM/inertia in File Solid Custom mode while retaining STEP geometry, only if approved.

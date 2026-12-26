@@ -1,0 +1,10 @@
+Actual C1 log-log slope end_error vs wn = -1.81968439493358 (inverse-square target -2 is a qualitative check, not tuned).
+wn [12 24 48], actual C1 end errors(m)=[0.118906962717689 0.0374604096466129 0.00954219121039255]
+C1 end_error*wn^2=[17.1226026313472 21.5771959564491 21.9852085487444]; ratios to wn12=[1 0.315039664544726 0.0802492216797077]; ideal ratios=[1 .25 .0625].
+Inverse-square argument is a small-error static linearization. Gravity and FK are nonlinear, and t=3s is finite, so exact scaling is not imposed.
+PID: unchanged original wn12 Kp/Kd; Ki=diag(M0)*256. Diagonal nominal polynomial=(s+4)^2(s+16).
+No torque or integrator saturation is implemented, thus actuator-saturation windup is not present by construction; physical limits are not assessed.
+PID mp0.0: err2=0.00591054247387 err3=0.000176522231757 err5=1.23019370146e-06 m; hold overshoot beyondB along path=0.00489354313701 m; integral peak=[0.0408793414441 0.0494977363511] rad*s end=[0.0031032621655 0.0494908883946]; integral torque peak=[0.49038109767 0.188010827721] Nm.
+PID mp0.3: err2=0.0100379652795 err3=0.00122461131605 err5=1.40393849776e-06 m; hold overshoot beyondB along path=0.00481931993808 m; integral peak=[0.101399454552 0.204401181344] rad*s end=[0.0398993561667 0.204401181344]; integral torque peak=[1.2163692973 0.776391773133] Nm.
+PID mp0.6: err2=0.0155855813761 err3=0.0027401651811 err5=2.06196712026e-05 m; hold overshoot beyondB along path=0.00155284489788 m; integral peak=[0.159415536164 0.359319864351] rad*s end=[0.076703077786 0.359319864351]; integral torque peak=[1.91231959342 1.36483059819] Nm.
+All trajectories and metrics are actual Simscape runs. PID held for3s (end5s); C1/C2 scan held for1s (end3s).

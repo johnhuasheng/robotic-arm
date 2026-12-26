@@ -1,0 +1,30 @@
+﻿Model=R350  ground y=0 mm  (lengths mm, angles deg; source: tools\joints_R350.csv)
+J1 point=(0.0, 377.5, 0.0) dir=(0.0, 1000.0, 0.0)/1000
+J2 point=(-244.2, 847.0, -437.9) dir=(671.4, 0.0, -741.1)/1000
+J3 point=(-394.4, 2139.2, -483.6) dir=(671.4, 0.0, -741.1)/1000
+J4 point=(-830.9, 2175.4, -653.0) dir=(-739.9, -54.7, -670.4)/1000
+J5 point=(-1207.1, 2090.7, -883.4) dir=(515.0, 595.0, -617.0)/1000
+J6 point=(-1217.0, 2106.5, -1087.1) dir=(486.2, 390.0, 782.0)/1000
+--- consecutive axes: angle, common-perpendicular distance
+J1-J2: angle=90.0  dist=475.0
+J2-J3: angle=0.0  dist=1300.0
+J3-J4: angle=90.0  dist=60.0
+J4-J5: angle=90.0  dist=0.0
+J5-J6: angle=90.0  dist=0.0
+J4-J6: angle=25.1  dist=28.0
+Shoulder: J2 offset from J1 axis (common perpendicular) a1=475.0; J2 height above ground along J1 = 847.0
+Upper arm: J2-J3 parallel-axis distance a2=1300.0
+Wrist centre W (LSQ of J4,J5,J6) = (-1147.4, 2159.7, -954.9); distances to J4/J5/J6 lines = 14.0 / 0.0 / 14.0
+Elbow: J3-J4 common perpendicular a3=60.0; forearm d4 (foot on J4 -> W along J4)=872.0
+Lateral (along J2 axis) offset of W from foot of J2-J3 perpendicular = -223.2
+W lateral offset from plane through J1 axis with normal J2 = -62.7
+J6 reference point (see source) distance from W along J6 = 157.9
+Current pose: W horizontal radius from J1 axis=1492.8, W height=2159.7
+Reach estimate (planar, arm fully stretched, ignores lateral offsets): wrist centre radius ~ a1+a2+sqrt(a3^2+d4^2) = 2649.1; + J6 ref distance = 2807.0
+Upper arm tilt from J1 axis in current pose = 6.3
+M1 parallel to J1, axis offset=0.0
+M2 parallel to J2, axis offset=0.0
+M3 parallel to J3, axis offset=0.1
+M4 parallel to J4, axis offset=170.0
+M5 parallel to J4, axis offset=0.0
+M6 parallel to J4, axis offset=170.0

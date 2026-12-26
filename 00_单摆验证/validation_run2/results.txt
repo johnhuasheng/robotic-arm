@@ -1,0 +1,22 @@
+Source: actual MATLAB R2024b Simscape Multibody simulation, not synthesized data.
+Timestamp: 2026-10-29 13:37:40
+CAD: link.STEP, File Solid CalculateFromGeometry, BasedOnType=Density, Density=2700 kg/m^3.
+Pivot hole1 origin; revolute Z; gravity=[0 -9.81 0] m/s^2; rigid zero rotation=-90 deg Z.
+Initial angle=5 deg, initial angular velocity target=0 deg/s.
+Actual simulation end=10 s; samples=10023.
+Solver=ode15s; RelTol=1e-9; AbsTol=1e-11; MaxStep=0.001 s.
+Mass analytic=0.191685663947298 kg, SolidWorks=0.191685663947298 kg, relative error=2.17196021e-13 %
+COM analytic=[0.1 0 0] m, SolidWorks=[0.1 7.30769692253525e-19 -2.91282562282178e-21] m
+COM norm relative error=7.30775497e-16 %
+Icom analytic XYZ=[1.61665231886833e-05 0.000907563162661667 0.000920534924784563] kg*m^2
+Icom SW XYZ=[1.61665231886833e-05 0.000907563162661667 0.000920534924784563] kg*m^2
+Icom relative errors XYZ=[2.72450129e-13 4.77851996e-14 4.71118322e-14] %
+Ipivot analytic=0.00283739156425755 kg*m^2; SolidWorks=0.00283739156425755; relative error=9.17069483e-14 %
+d=0.1 m, g=9.81 m/s^2
+T_small_angle=2*pi*sqrt(Ipivot/(m*g*d))=0.771809614899647 s
+T_measured=0.772189515454984 s (mean of 12 full cycles between downward zero crossings)
+Period relative error=0.0492220552845 % ; target <1%: true
+Cycle period std=8.86543368204e-10 s; min=0.772189514533 s; max=0.772189517049 s
+Finite-amplitude theory at 5 deg=0.772177129402682 s; measured error=0.00160404288473 %
+Independent nonlinear ODE maximum angular difference=0.000112180667686 rad
+Downward zero crossing times (s): 0.193047355439 0.965236870093 1.73742638566 2.50961590271 3.28180541864 4.05399493344 4.82618444799 5.59837396322 6.37056347999 7.1427529964 7.91494251141 8.68713202595 9.4593215409

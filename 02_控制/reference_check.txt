@@ -1,0 +1,9 @@
+Exact online quintic reference, 2s motion + 1s hold. 30001 audit points.
+Max FK(IK(xd))-xd=1.24126707662364e-16 m; threshold <1e-9 m
+Negative-q2 elbow-up branch throughout; q2 range=[-107.217511413 -95.7391704773] deg
+Minimum |sin(q2)|=0.955187939718875; minimum |detJ|=0.0477593969859437 m^2
+Minimum target-ray x elbow cross=0.0477593969859437 m^2 >0 (elbow above ray).
+Whole-path exact radius bound [0.27 0.304138126514911] m is inside (0.05,0.45); thus no q2=0 or +/-pi.
+q0=[0.87840490281697 -1.67096374795646] rad; M0=[0.046858660024891828 0.012858177404389298;0.012858177404389298 0.014837391564257545] kg*m^2
+Kp diag=[6.7476470435844229 2.1365843852530864] N*m/rad; Kd diag=[1.1246078405974038 0.35609739754218106] N*m*s/rad
+REFERENCE_STATUS=PASS

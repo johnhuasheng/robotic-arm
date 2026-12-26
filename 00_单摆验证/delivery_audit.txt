@@ -1,0 +1,9 @@
+Saved-model and delivery audit, 2026-10-29 13:43:46
+which -all pendulum:
+    {'C:\Users\HJK\Desktop\机器人期末作业\pendulum.slx'}
+
+Angle image: 1829x1061 pixels
+Raw data: 10023 samples, 12 measured cycles, final time 10 s
+T measured=0.772189515454984 s; T0=0.771809614899647 s; error=0.0492220552845 %
+Nonlinear ODE max difference=0.00642747880134 deg (0.128549576027 % of initial amplitude)
+DELIVERY_AUDIT=PASS

@@ -1,0 +1,43 @@
+S3a: q3 < -105.0 deg -> q4 outside (45.0, 135.0) deg
+S3b: q3 < -130.0 deg -> |q5| <= 65.0 deg
+
+refine, M5 band (q5 = q6 = 0):
+  q3 =  -150.0  free
+  q3 =  -147.5  free
+  q3 =  -145.0  free
+  q3 =  -142.5  free
+  q3 =  -140.0  free
+  q3 =  -137.5  free
+  q3 =  -135.0  free
+  q3 =  -132.5  free
+  q3 =  -130.0  free
+  q3 =  -127.5  free
+  q3 =  -125.0  free
+  q3 =  -122.5  free
+  q3 =  -120.0  free
+  q3 =  -117.5  free
+  q3 =  -115.0  free
+  q3 =  -112.5  free
+  q3 =  -110.0  free
+  q3 =  -107.5  free
+  q3 =  -105.0  free
+refine, gripper (q4 near 0 or 180), smallest |q5| that collides:
+  q3 =  -150.0  |q5| >=  80.0  pairs upper_arm+gripper
+  q3 =  -147.5  |q5| >=  80.0  pairs upper_arm+gripper
+  q3 =  -145.0  |q5| >=  85.0  pairs upper_arm+gripper
+  q3 =  -142.5  |q5| >= 100.0  pairs upper_arm+gripper
+  q3 =  -140.0  |q5| >= 105.0  pairs upper_arm+gripper
+  q3 =  -137.5  |q5| >= 120.0  pairs upper_arm+gripper
+  q3 =  -135.0  free
+  q3 =  -132.5  free
+  q3 =  -130.0  free
+  q3 =  -127.5  free
+  q3 =  -125.0  free
+
+map: 7752 poses, 30 collide; inside S3 6258, of which collide 0; outside S3 1494, of which collide 30; boolean errors 0
+
+refine: 2959 poses, 316 collide; inside S3 1097, of which collide 0; outside S3 1862, of which collide 316; boolean errors 0
+
+verify: 6000 poses, 20 collide; inside S3 4337, of which collide 0; outside S3 1663, of which collide 20; boolean errors 0
+
+verify acceptance (no collision inside S3): true

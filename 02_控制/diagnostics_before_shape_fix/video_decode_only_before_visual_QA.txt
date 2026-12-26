@@ -1,0 +1,5 @@
+Source: actual C2 simulation, mp_actual=mp_nom=0.3kg; no trajectory substitution.
+Desktop Explorer verified Y up (XY Front), Front before public smwritevideo; evidence control_explorer_Yup_source.jpg.
+Video duration=3.0333 s; frames fully decoded=91; fps=30; size=960x720
+First and last frame differ; actual decoded frames saved for visual inspection.
+VIDEO_STATUS=PASS

@@ -1,0 +1,2 @@
+poses inside S1/S2 on the grid: 334196
+lowest M5 envelope point: 1.4 mm at q = [ 0 -10 -20 75 -120 0] deg

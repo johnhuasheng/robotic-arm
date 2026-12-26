@@ -1,0 +1,32 @@
+3e-4 run 2026-10-31 22:10:34  MATLAB 24.2.0.2712019 (R2024b)
+reference: task_traj_6r, segments T = [ 0.85 0.55 0.30 0.55 3.25 0.55 0.30 0.55 2.70] s, total 9.60 s (checked in run_3e)
+Kp = [ 31.42 43.08 12.28 1.466 1.476 0.01123] N*m/rad, Kd = [ 5.237 7.18 2.047 0.2443 0.246 0.001872] N*m*s/rad (as run_3e)
+PID+G: Ki = [ 55.86 76.59 21.84 2.605 2.624 0.01997] N*m/(rad*s) (poles -wn/3 double, -4wn/3)
+Adaptive: Lam = [ 6 6 6 6 6 6] 1/s, gravity regressor at q_start y = [ 0.0000 2.8449 2.1841 0.0000 0.0000 0.0000] N*m/kg, wa = 3.0 rad/s, gamma = 0.8677
+[check 1] |terms(v=qd) - RNE| = 6.78e-16 N*m; payload linearity 0.00e+00 N*m; |x'(Mdot-2C)x|/|Mdot| = 1.74e-09
+[check 2] |terms(v=qd) - RNE| = 2.54e-16 N*m; payload linearity 0.00e+00 N*m; |x'(Mdot-2C)x|/|Mdot| = 8.04e-11
+[check 3] |terms(v=qd) - RNE| = 8.01e-16 N*m; payload linearity 0.00e+00 N*m; |x'(Mdot-2C)x|/|Mdot| = 2.75e-10
+[check 4] |terms(v=qd) - RNE| = 5.16e-16 N*m; payload linearity 0.00e+00 N*m; |x'(Mdot-2C)x|/|Mdot| = 5.40e-11
+[check 5] |terms(v=qd) - RNE| = 4.62e-16 N*m; payload linearity 0.00e+00 N*m; |x'(Mdot-2C)x|/|Mdot| = 1.50e-09
+[check] Christoffel C, RNE consistency, payload linearity: PASS
+PD+G     m_p=0.00: TCP error RMS 21.7179 mm, max 37.6393 mm (motion), final 20.300719 mm at t=10.10 s; peak |tau| = [ 0.766 7.155 3.071 0.117 0.047 0.000] N*m; vs summary_3e: d(rms) -2.16e-07 mm, d(final) -3.79e-07 mm; 12 s wall
+PD+G     m_p=0.25: TCP error RMS 6.6393 mm, max 16.3573 mm (motion), final 0.029775 mm at t=10.10 s; peak |tau| = [ 0.938 7.928 3.149 0.165 0.055 0.000] N*m; vs summary_3e: d(rms) 4.09e-07 mm, d(final) 3.64e-07 mm; 7 s wall
+PD+G     m_p=0.50: TCP error RMS 15.1123 mm, max 25.9997 mm (motion), final 15.039019 mm at t=10.10 s; peak |tau| = [ 1.116 8.654 3.563 0.210 0.127 0.000] N*m; vs summary_3e: d(rms) 3.81e-07 mm, d(final) 8.86e-08 mm; 7 s wall
+CT       m_p=0.00: TCP error RMS 11.2366 mm, max 13.2417 mm (motion), final 12.197858 mm at t=10.10 s; peak |tau| = [ 0.694 6.914 3.071 0.112 0.034 0.000] N*m; vs summary_3e: d(rms) 5.79e-09 mm, d(final) -4.26e-08 mm; 7 s wall
+CT       m_p=0.25: TCP error RMS 0.0000 mm, max 0.0000 mm (motion), final 0.000000 mm at t=10.10 s; peak |tau| = [ 0.807 7.689 3.142 0.156 0.036 0.000] N*m; vs summary_3e: d(rms) 1.20e-07 mm, d(final) 1.09e-09 mm; 7 s wall
+CT       m_p=0.50: TCP error RMS 10.3004 mm, max 11.8718 mm (motion), final 11.865140 mm at t=10.10 s; peak |tau| = [ 0.919 8.481 3.651 0.199 0.078 0.000] N*m; vs summary_3e: d(rms) 2.89e-07 mm, d(final) -4.01e-07 mm; 7 s wall
+PID+G    m_p=0.00: TCP error RMS 8.5713 mm, max 21.9467 mm (motion), final 0.900239 mm at t=10.10 s; peak |tau| = [ 0.800 7.141 3.071 0.115 0.025 0.000] N*m; final integral term Ki*z = [ -0.0284 -0.7121 -0.5500 -0.0012 -0.0000 -0.0000] N*m; 7 s wall
+PID+G    m_p=0.25: TCP error RMS 7.7162 mm, max 19.5799 mm (motion), final 1.260827 mm at t=10.10 s; peak |tau| = [ 0.994 7.965 3.148 0.162 0.066 0.000] N*m; final integral term Ki*z = [ -0.0322 -0.0037 -0.0061 -0.0033 -0.0006 -0.0000] N*m; 7 s wall
+PID+G    m_p=0.50: TCP error RMS 8.4452 mm, max 26.7074 mm (motion), final 1.501612 mm at t=10.10 s; peak |tau| = [ 1.198 8.785 3.616 0.205 0.106 0.000] N*m; final integral term Ki*z = [ -0.0355 0.7040 0.5367 -0.0052 -0.0022 -0.0000] N*m; 7 s wall
+Adaptive m_p=0.00: TCP error RMS 1.9830 mm, max 9.3189 mm (motion), final 0.000000 mm at t=10.10 s; peak |tau| = [ 0.675 6.880 3.071 0.111 0.015 0.000] N*m; m_hat final 0.000000 kg (true 0.00), m_hat range -0.0000..0.2500 kg; 21 s wall
+Adaptive m_p=0.25: TCP error RMS 0.0000 mm, max 0.0000 mm (motion), final 0.000000 mm at t=10.10 s; peak |tau| = [ 0.807 7.689 3.142 0.156 0.036 0.000] N*m; m_hat final 0.250000 kg (true 0.25), m_hat range 0.2500..0.2500 kg; 22 s wall
+Adaptive m_p=0.50: TCP error RMS 1.9027 mm, max 8.8058 mm (motion), final 0.000000 mm at t=10.10 s; peak |tau| = [ 0.937 8.499 3.640 0.203 0.081 0.000] N*m; m_hat final 0.500000 kg (true 0.50), m_hat range 0.2500..0.5000 kg; 21 s wall
+[motor] max peak of PID+G and Adaptive (6 runs) vs 3b required (SF2) torque (direct drives, motor side = joint torque):
+    J1/M1  peak 1.1983 N*m, required 1.5911 N*m, ratio 0.753
+    J2/M2  peak 8.7848 N*m, required 26.8590 N*m, ratio 0.327
+    J3/M3  peak 3.6397 N*m, required 9.5333 N*m, ratio 0.382
+    J4/M4  peak 0.2046 N*m, required 2.3001 N*m, ratio 0.089
+    J5/M5  peak 0.1063 N*m, required 2.3001 N*m, ratio 0.046
+    J6/M6  peak 0.0001 N*m, required 0.0006 N*m, ratio 0.175
+[motor] M1..M5 within the SF2 requirement: PASS
+DONE

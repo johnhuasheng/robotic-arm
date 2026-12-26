@@ -1,0 +1,109 @@
+  MaskParameter - 属性:
+
+              Type: 'edit'
+       TypeOptions: {0x1 cell}
+              Name: 'BasedOnType'
+            Prompt: ''
+             Value: 'DensityFromFile'
+    ConstraintName: ''
+          Evaluate: 'off'
+           Tunable: 'off'
+         NeverSave: 'off'
+            Hidden: 'off'
+          ReadOnly: 'off'
+           Enabled: 'on'
+           Visible: 'on'
+       ShowTooltip: 'on'
+          Callback: ''
+             Alias: ''
+      VariableName: ''
+     DialogControl: [1x1 Simulink.dialog.parameter.Edit]
+
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'checkbox'}
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'edit'    }
+    {'checkbox'}
+    {'edit'    }
+    {'edit'    }
+
+    {'ClassName'                }
+    {'ExtGeomFileName'          }
+    {'UnitType'                 }
+    {'ExtGeomFileUnits'         }
+    {'StepReaderType'           }
+    {'ExportConvexHullGeometry' }
+    {'InertiaType'              }
+    {'BasedOnType'              }
+    {'Density'                  }
+    {'Density_conf'             }
+    {'DensityUnits'             }
+    {'Mass'                     }
+    {'Mass_conf'                }
+    {'MassUnits'                }
+    {'CenterOfMass'             }
+    {'CenterOfMass_conf'        }
+    {'CenterOfMassUnits'        }
+    {'MomentsOfInertia'         }
+    {'MomentsOfInertia_conf'    }
+    {'MomentsOfInertiaUnits'    }
+    {'ProductsOfInertia'        }
+    {'ProductsOfInertia_conf'   }
+    {'ProductsOfInertiaUnits'   }
+    {'GraphicType'              }
+    {'MarkerShape'              }
+    {'MarkerSize'               }
+    {'MarkerSize_conf'          }
+    {'GraphicVisPropType'       }
+    {'GraphicDiffuseColor'      }
+    {'GraphicDiffuseColor_conf' }
+    {'GraphicOpacity'           }
+    {'GraphicOpacity_conf'      }
+    {'GraphicSpecularColor'     }
+    {'GraphicSpecularColor_conf'}
+    {'GraphicAmbientColor'      }
+    {'GraphicAmbientColor_conf' }
+    {'GraphicEmissiveColor'     }
+    {'GraphicEmissiveColor_conf'}
+    {'GraphicShininess'         }
+    {'GraphicShininess_conf'    }
+    {'DoExposeReferenceFrame'   }
+    {'SerializedFrames'         }
+    {'BlockFunction'            }
+

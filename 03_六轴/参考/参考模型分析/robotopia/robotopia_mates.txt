@@ -1,0 +1,88 @@
+﻿Top-level mates. EntityParams in assembly space; lengths in mm. Cylinder/axis: point(xyz) dir(xyz) radius.
+Coincidente3 [MateCoincident] supp=False type=0 align=1
+   E0 comp=base-1 refType=2 p=(-180.299,315.641,-204.781,0,0.9999,-0.014,0,0)
+   E1 comp=snodo centrale-1 refType=2 p=(-180.299,315.641,-204.781,0,-0.9999,0.014,0,0)
+Concentrico2 [MateConcentric] supp=False type=1 align=1
+   E0 comp=base-1 refType=1 p=(-180.299,315.641,-204.781,0,0.9999,-0.014,200,0)
+   E1 comp=snodo centrale-1 refType=1 p=(-180.299,315.641,-204.781,0,-0.9999,0.014,200,0)
+Coincidente4 [MateCoincident] supp=False type=0 align=1
+   E0 comp=snodo centrale-1 refType=2 p=(-554.976,692.346,-501.435,0.8368,-0.0076,-0.5475,0,0)
+   E1 comp=tronco-1 refType=2 p=(-554.976,692.346,-501.435,-0.8368,0.0076,0.5475,0,0)
+Concentrico3 [MateConcentric] supp=False type=1 align=1
+   E0 comp=snodo centrale-1 refType=1 p=(-554.976,692.346,-501.435,0.8368,-0.0076,-0.5475,120,0)
+   E1 comp=tronco-1 refType=1 p=(-554.976,692.346,-501.435,-0.8368,0.0076,0.5475,120,0)
+Coincidente5 [MateCoincident] supp=False type=0 align=1
+   E0 comp=snodo centrale-1 refType=2 p=(-272.139,689.761,-686.478,-0.8368,0.0076,0.5475,0,0)
+   E1 comp=connessione per asse alto-1 refType=2 p=(-272.139,689.761,-686.478,0.8368,-0.0076,-0.5475,0,0)
+Concentrico4 [MateConcentric] supp=False type=1 align=1
+   E0 comp=snodo centrale-1 refType=1 p=(-272.139,689.761,-686.478,-0.8368,0.0076,0.5475,82,0)
+   E1 comp=connessione per asse alto-1 refType=1 p=(-272.139,689.761,-686.478,0.8368,-0.0076,-0.5475,82,0)
+Coincidente6 [MateCoincident] supp=False type=0 align=1
+   E0 comp=tronco-1 refType=2 p=(-504.179,1623.714,-962.864,0.8368,-0.0076,-0.5475,0,0)
+   E1 comp=snodo alto-1 refType=2 p=(-504.179,1623.714,-962.864,-0.8368,0.0076,0.5475,0,0)
+Concentrico5 [MateConcentric] supp=False type=1 align=1
+   E0 comp=tronco-1 refType=1 p=(-504.179,1623.714,-962.864,0.8368,-0.0076,-0.5475,35,0)
+   E1 comp=snodo alto-1 refType=1 p=(-504.179,1623.714,-962.864,-0.8368,0.0076,0.5475,35,0)
+Concentrico6 [MateConcentric] supp=False type=1 align=0
+   E0 comp=connessione per asse alto-1 refType=2 p=(-113.979,764.305,-464.039,-0.8368,0.0076,0.5475,30,0)
+   E1 comp=asse snodi-1 refType=2 p=(-151.635,764.65,-439.404,-0.8368,0.0076,0.5475,30,0)
+Coincidente11 [MateCoincident] supp=False type=0 align=1
+   E0 comp=connessione per asse alto-1 refType=1 p=(-201.842,765.109,-406.556,-0.8368,0.0076,0.5475,30,0)
+   E1 comp=asse snodi-1 refType=1 p=(-201.842,765.109,-406.556,0.8368,-0.0076,-0.5475,30,0)
+Concentrico7 [MateConcentric] supp=False type=1 align=1
+   E0 comp=snodo alto-1 refType=2 p=(-486.955,1859.453,-695.066,0.8368,-0.0076,-0.5475,35,0)
+   E1 comp=asse snodi-1 refType=2 p=(-362.273,1858.314,-776.639,-0.8368,0.0076,0.5475,35,0)
+Coincidente12 [MateCoincident] supp=False type=0 align=1
+   E0 comp=snodo alto-1 refType=2 p=(-758.042,1802.19,-1108.618,-0.5298,-0.2634,-0.8062,0,0)
+   E1 comp=becco-1 refType=2 p=(-758.042,1802.19,-1108.618,0.5298,0.2634,0.8062,0,0)
+Concentrico8 [MateConcentric] supp=False type=1 align=1
+   E0 comp=snodo alto-1 refType=1 p=(-758.042,1802.19,-1108.618,-0.5298,-0.2634,-0.8062,75,0)
+   E1 comp=becco-1 refType=1 p=(-758.042,1802.19,-1108.618,0.5298,0.2634,0.8062,75,0)
+Coincidente16 [MateCoincident] supp=False type=0 align=1
+   E0 comp=becco-1 refType=2 p=(-1250.788,1557.241,-1858.352,-0.5298,-0.2634,-0.8062,0,0)
+   E1 comp=becco_2-1 refType=2 p=(-1250.788,1557.241,-1858.352,0.5298,0.2634,0.8062,0,0)
+Concentrico10 [MateConcentric] supp=False type=1 align=1
+   E0 comp=becco-1 refType=1 p=(-1250.788,1557.241,-1858.352,-0.5298,-0.2634,-0.8062,65,0)
+   E1 comp=becco_2-1 refType=1 p=(-1250.788,1557.241,-1858.352,0.5298,0.2634,0.8062,65,0)
+Blocca4 [MateLock] supp=False type=16 align=2
+   E0 comp=becco-1 refType=0 p=(0,0,0,1,0,0,0,0)
+   E1 comp=becco_2-1 refType=0 p=(0,0,0,1,0,0,0,0)
+Coincidente17 [MateCoincident] supp=False type=0 align=1
+   E0 comp=becco_2-1 refType=2 p=(-1478.035,1370.991,-2144.324,0.1997,0.8851,-0.4204,0,0)
+   E1 comp=testina-1 refType=2 p=(-1478.035,1370.991,-2144.324,-0.1997,-0.8851,0.4204,0,0)
+Concentrico11 [MateConcentric] supp=False type=1 align=1
+   E0 comp=becco_2-1 refType=1 p=(-1478.035,1370.991,-2144.324,0.1997,0.8851,-0.4204,35,0)
+   E1 comp=testina-1 refType=1 p=(-1478.035,1370.991,-2144.324,-0.1997,-0.8851,0.4204,35,0)
+Coincidente18 [MateCoincident] supp=False type=0 align=1
+   E0 comp=testina-1 refType=2 p=(-1563.156,1478.756,-2171.969,-0.9555,0.271,0.1166,0,0)
+   E1 comp=utensile-1 refType=2 p=(-1563.156,1478.756,-2171.969,0.9555,-0.271,-0.1166,0,0)
+Concentrico12 [MateConcentric] supp=False type=1 align=1
+   E0 comp=testina-1 refType=1 p=(-1563.156,1478.756,-2171.969,-0.9555,0.271,0.1166,42.947,0)
+   E1 comp=utensile-1 refType=1 p=(-1563.156,1478.756,-2171.969,0.9555,-0.271,-0.1166,42.945,0)
+Coincidente19 [MateCoincident] supp=False type=0 align=1
+   E0 comp=snodo centrale-1 refType=2 p=(-176.068,485.178,118.878,0,0.9999,-0.014,0,0)
+   E1 comp=motore-1 refType=2 p=(-152.926,483.631,8.144,0,-0.9999,0.014,0,0)
+Coincidente22 [MateCoincident] supp=False type=0 align=1
+   E0 comp=snodo centrale-1 refType=1 p=(-152.926,483.631,8.144,0,0.9999,-0.014,60,0)
+   E1 comp=motore-1 refType=1 p=(-152.926,483.631,8.144,0,-0.9999,0.014,60,0)
+Blocca7 [MateLock] supp=False type=16 align=2
+   E0 comp=snodo centrale-1 refType=0 p=(0,0,0,1,0,0,0,0)
+   E1 comp=motore-1 refType=0 p=(0,0,0,1,0,0,0,0)
+Coincidente23 [MateCoincident] supp=False type=0 align=1
+   E0 comp=snodo alto-1 refType=2 p=(-632.59,1897.454,-688.804,0.5298,0.2634,0.8062,0,0)
+   E1 comp=motore-2 refType=2 p=(-632.59,1897.454,-688.804,-0.5298,-0.2634,-0.8062,0,0)
+Coincidente24 [MateCoincident] supp=False type=0 align=1
+   E0 comp=snodo alto-1 refType=1 p=(-632.59,1897.454,-688.804,0.5298,0.2634,0.8062,60,0)
+   E1 comp=motore-2 refType=1 p=(-632.59,1897.454,-688.804,-0.5298,-0.2634,-0.8062,60,0)
+Blocca8 [MateLock] supp=False type=16 align=2
+   E0 comp=snodo alto-1 refType=0 p=(0,0,0,1,0,0,0,0)
+   E1 comp=motore-2 refType=0 p=(0,0,0,1,0,0,0,0)
+Coincidente29 [MateCoincident] supp=False type=0 align=1
+   E0 comp=testina-1 refType=2 p=(-1496.272,1459.784,-2180.132,0.9555,-0.271,-0.1166,0,0)
+   E1 comp=motore per testa-2 refType=2 p=(-1496.272,1459.784,-2180.132,-0.9555,0.271,0.1166,0,0)
+Concentrico13 [MateConcentric] supp=False type=1 align=0
+   E0 comp=testina-1 refType=1 p=(-1496.272,1459.784,-2180.132,-0.9555,0.271,0.1166,60,0)
+   E1 comp=motore per testa-2 refType=1 p=(-1496.272,1459.784,-2180.132,-0.9555,0.271,0.1166,60,0)
+Blocca9 [MateLock] supp=False type=16 align=2
+   E0 comp=testina-1 refType=0 p=(0,0,0,1,0,0,0,0)
+   E1 comp=motore per testa-2 refType=0 p=(0,0,0,1,0,0,0,0)

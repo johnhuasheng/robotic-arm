@@ -1,0 +1,10 @@
+{错误使用 rigidBodyTree (第 158 行)
+'Gravity' 为无法识别的参数。 有关有效的名称-值对参数列表，请参阅 此函数 的文档。
+
+出错 make_rbt (第 2 行)
+robot=rigidBodyTree('DataFormat','row','Gravity',[0 -9.81 0]);
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+出错 verify_kinematics (第 8 行)
+robot=make_rbt();erbt=zeros(1000,1);ez=zeros(1000,1);
+      ^^^^^^^^^^
+} 

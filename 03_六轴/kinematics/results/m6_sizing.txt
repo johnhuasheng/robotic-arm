@@ -1,0 +1,10 @@
+M6 sizing 2026-10-31 22:17:40  MATLAB 24.2.0.2712019 (R2024b)
+flange (b6)  m = 0.0395 kg, COM = [ 66.000 -0.000 -0.000] mm, I about J6 = 1.2175e-05 kg*m^2
+gripper      m = 0.2179 kg, COM = [ 102.116 -0.000 -0.000] mm, I about J6 = 6.5840e-05 kg*m^2
+flange + gripper: I = 7.8015e-05 kg*m^2, off-axis first moment |m r_perp| = 3.388e-19 kg*m
+e =  0 mm: I_J6 = 3.0302e-04 kg*m^2; |tau6| peak: 3e joint-space 0.0004, 3e Cartesian 0.0004, J6-only 180 deg in 3.75 s 0.0004; static max 0.0000; required (SF2, floor 0.05) 0.0500 N*m
+e = 10 mm: I_J6 = 3.5302e-04 kg*m^2; |tau6| peak: 3e joint-space 0.0064, 3e Cartesian 0.0064, J6-only 180 deg in 3.75 s 0.0494; static max 0.0491; required (SF2, floor 0.05) 0.0988 N*m
+e = 20 mm: I_J6 = 5.0302e-04 kg*m^2; |tau6| peak: 3e joint-space 0.0129, 3e Cartesian 0.0129, J6-only 180 deg in 3.75 s 0.0986; static max 0.0981; required (SF2, floor 0.05) 0.1971 N*m
+design case e = 10 mm: joint requirement 0.0988 N*m at 15.0 rpm (90 deg/s); joint power at the limit 0.155 W
+envelope from the CAD (Robot6.cs, v7): housing bore D 30 mm at x 22..60 mm from W, taken into the J5 hub as D 23 mm from x = 10 mm; M6 (selected drive) D 22 x 47.6 mm at x 12.4..60 + shaft D 8 to the flange at x = 62 mm
+DONE

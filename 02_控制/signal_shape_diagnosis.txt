@@ -1,0 +1,84 @@
+DIAGNOSTIC ONLY: compilation and port metadata, no simulation.
+
+arm2_ctrl/State mux
+      Inport: [1 1 1 1 1 1 1 1]
+     Outport: [1 4]
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: []
+       RConn: []
+    Ifaction: []
+       Reset: []
+       Event: []
+
+
+
+arm2_ctrl/Controller/Quintic elbow-up reference
+      Inport: [1 1]
+     Outport: [2 2 1 2 2 1 2 2 1]
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: []
+       RConn: []
+    Ifaction: []
+       Reset: []
+       Event: []
+
+
+
+arm2_ctrl/Controller/Desired mux
+      Inport: [2 2 1 2 2 1 2 2 1]
+     Outport: [2 6 1]
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: []
+       RConn: []
+    Ifaction: []
+       Reset: []
+       Event: []
+
+
+
+arm2_ctrl/Controller/Torque command
+      Inport: [2 2 1 2 2 1]
+     Outport: [2 2 1]
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: []
+       RConn: []
+    Ifaction: []
+       Reset: []
+       Event: []
+
+
+
+arm2_ctrl/Controller
+      Inport: [1 2 1 2]
+     Outport: [2 2 1 2 6 1]
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: []
+       RConn: []
+    Ifaction: []
+       Reset: []
+       Event: []
+
+
+
+arm2_ctrl/State data
+SaveFormat=Timeseries
+Save2DSignal=3-D array (concatenate along third dimension)
+
+arm2_ctrl/Reference data
+SaveFormat=Timeseries
+Save2DSignal=3-D array (concatenate along third dimension)
+
+arm2_ctrl/Torque data
+SaveFormat=Timeseries
+Save2DSignal=3-D array (concatenate along third dimension)
+DIAGNOSTIC_COMPLETE; no gain, threshold, model file or phase1 file changed.

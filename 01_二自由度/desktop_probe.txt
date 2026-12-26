@@ -1,0 +1,9 @@
+Exception calling "GetActiveObject" with "1" argument(s): "Operation unavailable (Exception from HRESULT: 0x800401E3 (M
+K_E_UNAVAILABLE))"
+At C:\Users\HJK\Desktop\机器人期末作业\01_二自由度\probe_desktop.ps1:3 char:2
++  $m=[Runtime.InteropServices.Marshal]::GetActiveObject('Matlab.Applic ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : COMException
+ 
+

@@ -1,0 +1,5 @@
+VIDEO_STATUS=FAILED
+错误使用 export_control_video (第 10 行)
+Multibody Explorer is not open for the specified model. Ensure the model
+contains Simscape Multibody blocks, the Multibody Explorer is enabled in
+the Model Configuration Parameters window, and the simulation has finished.

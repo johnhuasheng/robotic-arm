@@ -1,0 +1,271 @@
+﻿18:45:53 | INFO: Data are loaded, start creating Blender stuff
+18:45:53 | INFO: Blender create Mesh node 0
+18:45:53 | INFO: Blender create Mesh node 1
+18:45:53 | INFO: Blender create Mesh node 2
+18:45:53 | INFO: Blender create Mesh node 3
+18:45:53 | INFO: Blender create Mesh node 4
+18:45:53 | INFO: Blender create Mesh node 5
+18:45:53 | INFO: Blender create Mesh node 6
+18:45:53 | INFO: Blender create Mesh node 7
+18:45:53 | INFO: Blender create Mesh node 8
+18:45:53 | INFO: Blender create Mesh node 9
+18:45:53 | INFO: Blender create Mesh node 10
+18:45:53 | INFO: Blender create Mesh node 11
+18:45:53 | INFO: Blender create Mesh node 12
+18:45:53 | INFO: Blender create Mesh node 13
+18:45:53 | INFO: glTF import finished in 0.16s
+18:45:53 | INFO: Data are loaded, start creating Blender stuff
+18:45:53 | INFO: Blender create Mesh node 0
+18:45:53 | INFO: Blender create Mesh node 1
+18:45:53 | INFO: Blender create Mesh node 2
+18:45:53 | INFO: Blender create Mesh node 3
+18:45:53 | INFO: Blender create Mesh node 4
+18:45:53 | INFO: Blender create Mesh node 5
+18:45:53 | INFO: Blender create Mesh node 6
+18:45:53 | INFO: Blender create Mesh node 7
+18:45:53 | INFO: Blender create Mesh node 8
+18:45:53 | INFO: Blender create Mesh node 9
+18:45:53 | INFO: Blender create Mesh node 10
+18:45:53 | INFO: Blender create Mesh node 11
+18:45:53 | INFO: Blender create Mesh node 12
+18:45:53 | INFO: Blender create Mesh node 13
+18:45:53 | INFO: glTF import finished in 0.16s
+00:02.578  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:09.891  render           | Video append frame 1
+00:16.969  render           | Video append frame 2
+00:24.141  render           | Video append frame 3
+00:31.359  render           | Video append frame 4
+00:38.547  render           | Video append frame 5
+00:45.766  render           | Video append frame 6
+00:52.938  render           | Video append frame 7
+01:00.172  render           | Video append frame 8
+01:07.391  render           | Video append frame 9
+01:14.672  render           | Video append frame 10
+01:21.828  render           | Video append frame 11
+01:28.922  render           | Video append frame 12
+01:36.000  render           | Video append frame 13
+01:43.109  render           | Video append frame 14
+01:50.094  render           | Video append frame 15
+01:57.094  render           | Video append frame 16
+02:04.063  render           | Video append frame 17
+02:11.063  render           | Video append frame 18
+02:18.094  render           | Video append frame 19
+02:25.031  render           | Video append frame 20
+02:32.000  render           | Video append frame 21
+02:38.938  render           | Video append frame 22
+02:45.859  render           | Video append frame 23
+02:52.875  render           | Video append frame 24
+02:59.797  render           | Video append frame 25
+03:06.656  render           | Video append frame 26
+03:13.484  render           | Video append frame 27
+03:20.297  render           | Video append frame 28
+03:27.141  render           | Video append frame 29
+03:33.922  render           | Video append frame 30
+03:40.734  render           | Video append frame 31
+03:47.531  render           | Video append frame 32
+03:54.328  render           | Video append frame 33
+04:01.141  render           | Video append frame 34
+04:07.938  render           | Video append frame 35
+04:14.766  render           | Video append frame 36
+04:21.563  render           | Video append frame 37
+04:28.422  render           | Video append frame 38
+04:35.281  render           | Video append frame 39
+04:42.141  render           | Video append frame 40
+04:48.938  render           | Video append frame 41
+04:55.766  render           | Video append frame 42
+05:02.625  render           | Video append frame 43
+05:09.484  render           | Video append frame 44
+05:16.297  render           | Video append frame 45
+05:23.094  render           | Video append frame 46
+05:29.906  render           | Video append frame 47
+05:36.719  render           | Video append frame 48
+05:43.531  render           | Video append frame 49
+05:50.375  render           | Video append frame 50
+05:57.219  render           | Video append frame 51
+06:04.094  render           | Video append frame 52
+06:10.969  render           | Video append frame 53
+06:17.844  render           | Video append frame 54
+06:24.703  render           | Video append frame 55
+06:31.594  render           | Video append frame 56
+06:38.469  render           | Video append frame 57
+06:45.359  render           | Video append frame 58
+06:52.297  render           | Video append frame 59
+06:59.125  render           | Video append frame 60
+07:06.047  render           | Video append frame 61
+07:12.969  render           | Video append frame 62
+07:19.891  render           | Video append frame 63
+07:26.734  render           | Video append frame 64
+07:33.641  render           | Video append frame 65
+07:40.531  render           | Video append frame 66
+07:47.563  render           | Video append frame 67
+07:54.625  render           | Video append frame 68
+08:01.563  render           | Video append frame 69
+08:08.625  render           | Video append frame 70
+08:15.719  render           | Video append frame 71
+08:22.703  render           | Video append frame 72
+08:29.703  render           | Video append frame 73
+08:37.000  render           | Video append frame 74
+08:43.969  render           | Video append frame 75
+08:50.938  render           | Video append frame 76
+08:57.984  render           | Video append frame 77
+09:04.953  render           | Video append frame 78
+09:12.094  render           | Video append frame 79
+09:19.031  render           | Video append frame 80
+09:25.953  render           | Video append frame 81
+09:32.906  render           | Video append frame 82
+09:39.891  render           | Video append frame 83
+09:46.922  render           | Video append frame 84
+09:53.891  render           | Video append frame 85
+10:00.875  render           | Video append frame 86
+10:07.844  render           | Video append frame 87
+10:14.781  render           | Video append frame 88
+10:21.719  render           | Video append frame 89
+10:28.656  render           | Video append frame 90
+10:35.578  render           | Video append frame 91
+10:42.500  render           | Video append frame 92
+10:49.438  render           | Video append frame 93
+10:56.344  render           | Video append frame 94
+11:03.266  render           | Video append frame 95
+11:10.234  render           | Video append frame 96
+11:17.125  render           | Video append frame 97
+11:24.031  render           | Video append frame 98
+11:30.922  render           | Video append frame 99
+11:37.813  render           | Video append frame 100
+11:44.688  render           | Video append frame 101
+11:51.578  render           | Video append frame 102
+11:58.438  render           | Video append frame 103
+12:05.250  render           | Video append frame 104
+12:12.063  render           | Video append frame 105
+12:18.859  render           | Video append frame 106
+12:25.609  render           | Video append frame 107
+12:32.313  render           | Video append frame 108
+12:39.063  render           | Video append frame 109
+12:45.859  render           | Video append frame 110
+12:52.672  render           | Video append frame 111
+12:59.469  render           | Video append frame 112
+13:06.328  render           | Video append frame 113
+13:13.188  render           | Video append frame 114
+13:20.000  render           | Video append frame 115
+13:26.906  render           | Video append frame 116
+13:34.063  render           | Video append frame 117
+13:41.125  render           | Video append frame 118
+13:48.188  render           | Video append frame 119
+13:55.125  render           | Video append frame 120
+14:02.094  render           | Video append frame 121
+14:09.078  render           | Video append frame 122
+14:16.063  render           | Video append frame 123
+14:23.047  render           | Video append frame 124
+14:30.016  render           | Video append frame 125
+14:36.984  render           | Video append frame 126
+14:43.969  render           | Video append frame 127
+14:50.906  render           | Video append frame 128
+14:57.859  render           | Video append frame 129
+15:04.813  render           | Video append frame 130
+15:11.844  render           | Video append frame 131
+15:18.797  render           | Video append frame 132
+15:25.750  render           | Video append frame 133
+15:32.672  render           | Video append frame 134
+15:39.609  render           | Video append frame 135
+15:46.578  render           | Video append frame 136
+15:53.469  render           | Video append frame 137
+16:00.359  render           | Video append frame 138
+16:07.250  render           | Video append frame 139
+16:14.172  render           | Video append frame 140
+16:21.094  render           | Video append frame 141
+16:27.984  render           | Video append frame 142
+16:34.922  render           | Video append frame 143
+16:41.781  render           | Video append frame 144
+16:48.703  render           | Video append frame 145
+16:55.594  render           | Video append frame 146
+17:02.500  render           | Video append frame 147
+17:09.391  render           | Video append frame 148
+17:16.313  render           | Video append frame 149
+17:23.156  render           | Video append frame 150
+17:30.063  render           | Video append frame 151
+17:36.922  render           | Video append frame 152
+17:43.797  render           | Video append frame 153
+17:50.719  render           | Video append frame 154
+17:57.672  render           | Video append frame 155
+18:04.641  render           | Video append frame 156
+18:11.578  render           | Video append frame 157
+18:18.547  render           | Video append frame 158
+18:25.516  render           | Video append frame 159
+18:32.484  render           | Video append frame 160
+18:39.469  render           | Video append frame 161
+18:46.375  render           | Video append frame 162
+18:53.359  render           | Video append frame 163
+19:00.359  render           | Video append frame 164
+19:07.328  render           | Video append frame 165
+19:14.297  render           | Video append frame 166
+19:21.250  render           | Video append frame 167
+19:28.188  render           | Video append frame 168
+19:35.125  render           | Video append frame 169
+19:42.063  render           | Video append frame 170
+19:48.969  render           | Video append frame 171
+19:55.922  render           | Video append frame 172
+20:02.891  render           | Video append frame 173
+20:09.844  render           | Video append frame 174
+20:16.766  render           | Video append frame 175
+20:23.703  render           | Video append frame 176
+20:30.656  render           | Video append frame 177
+20:37.563  render           | Video append frame 178
+20:44.500  render           | Video append frame 179
+20:51.453  render           | Video append frame 180
+20:58.359  render           | Video append frame 181
+21:05.266  render           | Video append frame 182
+21:12.219  render           | Video append frame 183
+21:19.141  render           | Video append frame 184
+21:26.047  render           | Video append frame 185
+21:32.953  render           | Video append frame 186
+21:39.875  render           | Video append frame 187
+21:46.797  render           | Video append frame 188
+21:53.688  render           | Video append frame 189
+22:00.594  render           | Video append frame 190
+22:07.469  render           | Video append frame 191
+22:14.438  render           | Video append frame 192
+22:21.313  render           | Video append frame 193
+22:28.234  render           | Video append frame 194
+22:35.094  render           | Video append frame 195
+22:42.063  render           | Video append frame 196
+22:48.969  render           | Video append frame 197
+22:55.844  render           | Video append frame 198
+23:02.750  render           | Video append frame 199
+23:09.641  render           | Video append frame 200
+23:16.531  render           | Video append frame 201
+23:23.422  render           | Video append frame 202
+23:30.313  render           | Video append frame 203
+23:37.188  render           | Video append frame 204
+23:44.078  render           | Video append frame 205
+23:51.000  render           | Video append frame 206
+23:57.906  render           | Video append frame 207
+24:04.781  render           | Video append frame 208
+24:11.672  render           | Video append frame 209
+24:18.500  render           | Video append frame 210
+24:25.359  render           | Video append frame 211
+24:32.188  render           | Video append frame 212
+24:38.969  render           | Video append frame 213
+24:45.781  render           | Video append frame 214
+24:52.578  render           | Video append frame 215
+24:59.375  render           | Video append frame 216
+25:06.141  render           | Video append frame 217
+25:12.953  render           | Video append frame 218
+25:19.719  render           | Video append frame 219
+25:26.484  render           | Video append frame 220
+25:33.250  render           | Video append frame 221
+25:40.016  render           | Video append frame 222
+25:46.797  render           | Video append frame 223
+25:53.578  render           | Video append frame 224
+26:00.375  render           | Video append frame 225
+26:07.203  render           | Video append frame 226
+26:14.031  render           | Video append frame 227
+26:20.781  render           | Video append frame 228
+26:27.578  render           | Video append frame 229
+26:34.359  render           | Video append frame 230
+26:41.172  render           | Video append frame 231
+RIG CHECK vs SolidWorks hero pose: max corner deviation 6.664e-08 m over 14 parts
+material classes: {'green': 10, 'black': 8, 'pcb': 1, 'gunmetal': 6, 'silver': 16, 'orange': 2, 'blue': 2}
+cycles device: OPTIX
+ANIMATION WRITTEN C:\Users\HJK\Desktop\机器人期末作业\03_六轴\cad\render\final\pickplace.mp4 231 frames
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

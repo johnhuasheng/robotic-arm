@@ -1,0 +1,9 @@
+SW=33.5.0
+Mate type=1 error=1 created=True
+Mate type=0 error=1 created=True
+Mate type=1 error=1 created=True
+Mate type=0 error=1 created=True
+Fixed base=True arm1 constrained=2 arm2 constrained=2
+Forearm transform=1,0,0,0,1,0,0,0,1,0.25,0,0.01,1,0,0,0
+Save assembly=True err=0 warn=0
+ASSEMBLY_STATUS=PASS; four unlocked concentric/coincident mates; base fixed

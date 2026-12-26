@@ -1,0 +1,4 @@
+﻿SOURCE_INTEGRITY=PASS
+Tracked phase1 files=96
+Exactly preserved=94
+Only changed=01_二自由度/mechanics_explorer.png, 01_二自由度/mechanics_explorer_source.jpg

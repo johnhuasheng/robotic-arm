@@ -1,0 +1,14 @@
+{错误使用 <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('VideoReader/initReader', 'C:\MATLAB\MATLAB2024b\toolbox\matlab\audiovideo\VideoReader.m', 734)" style="font-weight:bold">VideoReader/initReader</a> (<a href="matlab: opentoline('C:\MATLAB\MATLAB2024b\toolbox\matlab\audiovideo\VideoReader.m',734,0)">第 734 行</a>)
+MATLAB 路径中未找到指定的文件名。
+
+出错 <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('audiovideo.internal.IVideoReader', 'C:\MATLAB\MATLAB2024b\toolbox\matlab\audiovideo\+audiovideo\+internal\IVideoReader.m', 136)" style="font-weight:bold">audiovideo.internal.IVideoReader</a> (<a href="matlab: opentoline('C:\MATLAB\MATLAB2024b\toolbox\matlab\audiovideo\+audiovideo\+internal\IVideoReader.m',136,0)">第 136 行</a>)
+            initReader(obj, fileName, currentTime);
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+出错 <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('VideoReader', 'C:\MATLAB\MATLAB2024b\toolbox\matlab\audiovideo\VideoReader.m', 104)" style="font-weight:bold">VideoReader</a> (<a href="matlab: opentoline('C:\MATLAB\MATLAB2024b\toolbox\matlab\audiovideo\VideoReader.m',104,0)">第 104 行</a>)
+            obj@audiovideo.internal.IVideoReader(varargin{:});
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+出错 <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('export_control_video', 'C:\Users\HJK\Desktop\机器人期末作业\02_控制\export_control_video.m', 23)" style="font-weight:bold">export_control_video</a> (<a href="matlab: opentoline('C:\Users\HJK\Desktop\机器人期末作业\02_控制\export_control_video.m',23,0)">第 23 行</a>)
+ v=VideoReader('C2_mp03_Yup.mp4');frames=0;first=[];last=[];
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+diary off; diary('video_desktop_console4.txt'); export_control_video('prepare'); diary off

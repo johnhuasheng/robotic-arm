@@ -1,0 +1,38 @@
+SPEC_3a v2 check  2026-10-29 22:49:44  MATLAB 24.2.0.2712019 (R2024b)
+d1=200 a1=60 a2=250 a3=40 d4=220 d6=70 tool=100 gamma=165 deg
+zero J2  = (  60.000,  200.000,    0.000)
+zero J3  = ( 310.000,  200.000,    0.000)
+zero W   = ( 530.000,  240.000,    0.000)
+zero F   = ( 600.000,  240.000,    0.000)
+zero TCP = ( 700.000,  240.000,    0.000)
+zero J4 axis point offset above J3 = 40.000 (a3)
+L3 = sqrt(d4^2+a3^2) = 223.6068, phi = atan2(a3,d4) = 10.3048 deg
+elbow singularity (J2,J3,W collinear) at q3 = -phi = -10.3048 deg
+max wrist-centre radius (front, stretched) = a1+a2+L3 = 533.607; max TCP radius ~ 703.607
+--- grasp TCP=(300,80,-150): 8 of 8 analytic solutions real
+  sol 1 q(deg)=[   26.57   59.81 -118.09 -180.00   31.72 -153.43] pos err=2.84e-14 rot err=3.27e-16 inLimits=1 psi=46.9
+  sol 2 q(deg)=[   26.57   59.81 -118.09    0.00  -31.72   26.57] pos err=2.84e-14 rot err=0.00e+00 inLimits=1 psi=46.9
+  sol 3 q(deg)=[   26.57  -39.23   97.48 -180.00  148.25 -153.43] pos err=1.39e-13 rot err=9.11e-17 inLimits=0 psi=262.5
+  sol 4 q(deg)=[   26.57  -39.23   97.48    0.00 -148.25   26.57] pos err=1.17e-13 rot err=6.28e-16 inLimits=0 psi=262.5
+  sol 5 q(deg)=[ -153.43 -156.51  -75.81    0.00  142.32 -153.43] pos err=2.29e-13 rot err=1.26e-15 inLimits=0 psi=89.2
+  sol 6 q(deg)=[ -153.43 -156.51  -75.81 -180.00 -142.32   26.57] pos err=2.29e-13 rot err=1.30e-15 inLimits=0 psi=89.2
+  sol 7 q(deg)=[ -153.43  142.09   55.20    0.00   72.70 -153.43] pos err=3.64e-13 rot err=1.49e-15 inLimits=0 psi=220.2
+  sol 8 q(deg)=[ -153.43  142.09   55.20 -180.00  -72.70   26.57] pos err=3.78e-13 rot err=1.27e-15 inLimits=0 psi=220.2
+  selected sol 2 (front, elbow-up, min |q4|+|q6|)
+--- place TCP=(250,80,200): 8 of 8 analytic solutions real
+  sol 1 q(deg)=[  -38.66   62.26 -122.55 -180.00   29.71   51.34] pos err=1.27e-13 rot err=9.13e-16 inLimits=1 psi=42.5
+  sol 2 q(deg)=[  -38.66   62.26 -122.55    0.00  -29.71 -128.66] pos err=1.27e-13 rot err=4.76e-16 inLimits=1 psi=42.5
+  sol 3 q(deg)=[  -38.66  -40.50  101.94 -180.00  151.44   51.34] pos err=8.53e-14 rot err=4.31e-16 inLimits=0 psi=266.9
+  sol 4 q(deg)=[  -38.66  -40.50  101.94    0.00 -151.44 -128.66] pos err=8.53e-14 rot err=1.05e-16 inLimits=0 psi=266.9
+  sol 5 q(deg)=[  141.34 -153.80  -82.32    0.00  146.13   51.34] pos err=2.01e-13 rot err=1.49e-16 inLimits=0 psi=82.7
+  sol 6 q(deg)=[  141.34 -153.80  -82.32 -180.00 -146.13 -128.66] pos err=2.01e-13 rot err=6.43e-16 inLimits=0 psi=82.7
+  sol 7 q(deg)=[  141.34  138.82   61.71    0.00   69.47   51.34] pos err=1.56e-13 rot err=1.03e-15 inLimits=0 psi=226.7
+  sol 8 q(deg)=[  141.34  138.82   61.71 -180.00  -69.47 -128.66] pos err=1.53e-13 rot err=8.06e-16 inLimits=0 psi=226.7
+  selected sol 2 (front, elbow-up, min |q4|+|q6|)
+--- trajectory grasp->place, quintic 1.5 s, 1501 samples
+  all samples inside joint limits: 1
+  min |sin q5| = 0.4956 (wrist singularity at 0)
+  min wrist-centre distance to J1 axis = 320.16 mm
+  min |sin(q3+phi)| = 0.9256 (elbow singularity at 0)
+  parallelogram angle psi = q3+gamma range = [42.5, 46.9] deg (window [15, 165])
+DONE

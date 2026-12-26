@@ -1,0 +1,1 @@
+PREVIEW_READY: actual Mechanics Explorer for arm2, q=[30 -45] deg, mp=0.3kg.

@@ -1,0 +1,12 @@
+start 2026-10-31T22:06:20
+22:06:43 kinematics/run_3b_dynamics exit=0
+22:06:56 kinematics/m5_table_scan exit=0
+22:07:24 simscape/build_arm6 exit=0
+22:08:15 simscape/verify_arm6 exit=0
+22:08:41 control/build_ctrl_model exit=0
+22:09:59 control/run_3e exit=0
+22:10:27 control/build_ctrl4_model exit=0
+22:13:08 control/run_3e4 exit=0
+22:16:05 control/run_3e5 exit=0
+22:16:21 kinematics/m6_sizing exit=0
+22:16:30 kinematics/m6_candidates exit=0

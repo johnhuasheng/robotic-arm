@@ -1,0 +1,13 @@
+joint,px,py,pz,dx,dy,dz,source
+J1,0,377.5,0,0,1,0,R350_axes.csv Rulman_200_Axis0-1 slewing bearing (r200)
+J2,-244.234,847,-437.875,0.6714,0,-0.7411,R350_axes.csv GearBox2-1/RU_228X_Outer crossed roller (r150)
+J3,-394.446,2139.222,-483.566,0.6714,0,-0.7411,R350_axes.csv GearBox3-1/RU_228(G)_Outer crossed roller (r150)
+J4,-830.874,2175.357,-652.969,-0.7399,-0.0547,-0.6704,R350_axes.csv GearBox4_5_6-1/RE_13025_Outer crossed roller (r95)
+J5,-1207.134,2090.727,-883.353,0.515,0.595,-0.617,R350_axes.csv Axis5-1/RU_281G_Outer crossed roller (r140.5)
+J6,-1216.961,2106.48,-1087.063,0.4862,0.39,0.782,R350_axes.csv Axis5-1/RB13020_Outer crossed roller (r95)
+M1,0,481.5,0,0,1,0,R350_axes.csv Servo_Axis_1-2-3-1/AEG-69-225-468 6.6kW (r90)
+M2,-324.136,847,-349.69,-0.6714,0,0.7411,R350_axes.csv GearBox2-1/Servo_Axis_1-2-3-1 (r90)
+M3,-562.924,2139.157,-297.512,-0.6714,0,0.7411,R350_axes.csv GearBox3-1/Servo_Axis_1-2-3-1 (r90)
+M4,-313.516,2383.868,-184.208,0.7399,0.0547,0.6704,R350_axes.csv Servo_Axis_4-5-6-1 3.8kW (r70)
+M5,-306.623,2214.122,-177.963,0.7399,0.0547,0.6704,R350_axes.csv Servo_Axis_4-5-6-3 3.8kW (r70)
+M6,-299.73,2044.377,-171.718,0.7399,0.0547,0.6704,R350_axes.csv Servo_Axis_4-5-6-2 3.8kW (r70)

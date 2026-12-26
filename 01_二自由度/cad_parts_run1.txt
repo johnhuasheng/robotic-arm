@@ -1,0 +1,15 @@
+Add-Type : c:\Users\HJK\Desktop\机器人期末作业\01_二自由度\cad_automation.cs(40) : “object”不包含“CreateSelectData”的定义，并且找不到可接受类型为“ob
+ject”的第一个参数的扩展方法“CreateSelectData”(是否缺少 using 指令或程序集引用?)
+c:\Users\HJK\Desktop\机器人期末作业\01_二自由度\cad_automation.cs(39) :  static void Mate(IAssemblyDoc assy,IComponent2 c1,IFace2 
+f1,IComponent2 c2,IFace2 f2,int type) {
+c:\Users\HJK\Desktop\机器人期末作业\01_二自由度\cad_automation.cs(40) : >>>   model.ClearSelection2(true); ISelectData data=(ISele
+ctData)model.SelectionManager.CreateSelectData(); data.Mark=1;
+c:\Users\HJK\Desktop\机器人期末作业\01_二自由度\cad_automation.cs(41) :   IEntity e1=(IEntity)c1.GetCorrespondingEntity(f1),e2=(IE
+ntity)c2.GetCorrespondingEntity(f2);
+At C:\Users\HJK\Desktop\机器人期末作业\01_二自由度\run_cad.ps1:14 char:2
++  Add-Type -Path .\cad_automation.cs -ReferencedAssemblies $refs
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except 
+   ion
+    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
+ 

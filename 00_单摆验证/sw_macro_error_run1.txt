@@ -1,0 +1,1 @@
+Error=1001; NewDocument failed: part template unavailable

@@ -1,0 +1,1 @@
+PREVIEW_READY: Mechanics Explorer for arm6, q0 = [20 40 -80 30 50 0] deg, m_p = 0.5 kg

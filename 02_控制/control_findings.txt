@@ -1,0 +1,14 @@
+ACTUAL RESULTS; fixed gains and nominal compensation were not tuned after observation.
+Motion RMS=sqrt(integral_0^2 ||x-xd||^2 dt / 2), trapezoidal time weighting.
+Motion max over actual samples plus interpolated t=2 boundary. End-hold error is at actual t=3.
+Kp=[6.7476470435844229 2.1365843852530864], Kd=[1.1246078405974038 0.35609739754218106]; mp_nom=0.3 throughout all six runs.
+C1 end errors for mp=0/0.3/0.6 (m): 0.018505811439 0.0781281765939 0.118906962718
+C1 load-monotonic end-error check=1
+C2 nominal end error=1.34153589457e-07 m; no integral term, only 1s hold, so residual finite-time transient need not be exactly zero.
+C2 mismatch residual e(mp=0)=[-0.0246689138649 0.0584913728214] m; e(mp=.6)=[0.00771183013394 -0.0624776549525] m
+Residual direction normalized dot product=-0.962070005745 (negative indicates opposite directions).
+Static interpretation: Kp*(qd-q)+G_nom(q)-G_actual(q)=0; approximately delta_q=-Kp^(-1)*DeltaG.
+Mass matrix coupling, gravity nonlinearity and finite holding time prevent exact antisymmetry. No parameters changed to force expected trends.
+Across all 6 real runs, joint peaks=[2.91748263236 1.30965641042] N*m.
+Safety factor 2 -> required joint-output torque=[5.83496526472 2.61931282084] N*m.
+These are joint-output peak requirements for these trajectories/loads, without saturation. For gear ratio N and efficiency eta, motor shaft torque >= joint requirement/(N*eta); friction, rotor inertia and thermal/continuous-rating selection remain separate.

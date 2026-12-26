@@ -1,0 +1,10 @@
+M6 candidates 2026-11-01 23:13:33
+requirement (e = 10 mm, SF2, floor 0.05): 0.0988 N*m at the joint, 15 rpm; load inertia about J6 3.530e-04 kg*m^2; J6 accel 1.29 rad/s^2
+envelope: body length before the change 35 mm (hub face x = 25 to housing end x = 60); with the bore taken into the hub 50 mm (x = 10..60); d6 = 70 mm
+GPX 22 2-stage 21:1 + ECX FLAT 22 L (18 V, HT, Hall): D 22 mm; length 40.4..47.6 mm; gear 0.70 N*m cont. vs 0.0988 (x7.1)
+    motor torque 6.75 mN*m (eta 0.70) / 5.84 mN*m (catalogue eta 0.81) incl. rotor accel, vs nominal 28.8 mN*m (x4.3); motor speed 314 rpm (input max 10000)
+    reflected rotor inertia 2.994e-04 kg*m^2 = 0.85 x load inertia; fits now (35 mm): no; fits with deep bore (50 mm): yes
+GPX 22 3-stage 111:1 + ECX FLAT 22 L (18 V, HT, Hall): D 22 mm; length 46.2..53.4 mm; gear 1.20 N*m cont. vs 0.0988 (x12.2)
+    motor torque 1.37 mN*m (eta 0.70) / 1.30 mN*m (catalogue eta 0.74) incl. rotor accel, vs nominal 28.8 mN*m (x21.1); motor speed 1668 rpm (input max 12000)
+    reflected rotor inertia 8.434e-03 kg*m^2 = 23.89 x load inertia; fits now (35 mm): no; fits with deep bore (50 mm): only short motor variants
+DONE

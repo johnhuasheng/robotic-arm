@@ -1,0 +1,28 @@
+﻿Model=robotopia  ground y=-8.778 mm  (lengths mm, angles deg; source: tools\joints_robotopia.csv)
+J1 point=(-180.3, 315.6, -204.8) dir=(0.0, 999.9, -14.0)/1000
+J2 point=(-555.0, 692.3, -501.4) dir=(836.8, -7.6, -547.5)/1000
+J3 point=(-504.2, 1623.7, -962.9) dir=(836.8, -7.6, -547.5)/1000
+J4 point=(-758.0, 1802.2, -1108.6) dir=(-529.8, -263.4, -806.2)/1000
+J5 point=(-1478.0, 1371.0, -2144.3) dir=(199.7, 885.1, -420.4)/1000
+J6 point=(-1563.2, 1478.8, -2172.0) dir=(-955.5, 271.0, 116.6)/1000
+--- consecutive axes: angle, common-perpendicular distance
+J1-J2: angle=90.0  dist=448.9
+J2-J3: angle=0.0  dist=1000.0
+J3-J4: angle=90.0  dist=239.9
+J4-J5: angle=90.0  dist=3.2
+J5-J6: angle=90.0  dist=2.6
+J4-J6: angle=70.1  dist=0.0
+Shoulder: J2 offset from J1 axis (common perpendicular) a1=448.9; J2 height above ground along J1 = 708.1
+Upper arm: J2-J3 parallel-axis distance a2=1000.0
+Wrist centre W (LSQ of J4,J5,J6) = (-1461.9, 1450.8, -2182.8); distances to J4/J5/J6 lines = 1.9 / 2.0 / 1.6
+Elbow: J3-J4 common perpendicular a3=239.9; forearm d4 (foot on J4 -> W along J4)=1536.5
+Lateral (along J2 axis) offset of W from foot of J2-J3 perpendicular = 155.9
+W lateral offset from plane through J1 axis with normal J2 = 1.9
+J6 reference point (see source) distance from W along J6 = 105.6
+Current pose: W horizontal radius from J1 axis=2343.5, W height=1490.0
+Reach estimate (planar, arm fully stretched, ignores lateral offsets): wrist centre radius ~ a1+a2+sqrt(a3^2+d4^2) = 3004.1; + J6 ref distance = 3109.6
+Upper arm tilt from J1 axis in current pose = 20.3
+Linkage: ground(J2-J3)=1000.0 crank(J2-LinkA)=282.8 coupler(LinkA-LinkB)=1163.7 rocker(J3-LinkB)=331.1
+M1 parallel to J1, axis offset=217.0
+M2 parallel to J4, axis offset=127.1
+M3 parallel to J6, axis offset=0.0

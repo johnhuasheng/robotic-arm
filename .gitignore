@@ -1,0 +1,8 @@
+~$*
+*.SLDPRT.bak
+*.SLDASM.bak
+*.slxc
+slprj/
+*.asv
+*.slx.autosave
+*.slx.bak

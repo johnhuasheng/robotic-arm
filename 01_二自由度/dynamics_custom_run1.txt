@@ -1,0 +1,6 @@
+[警告: The model name 'arm2' is shadowing another name in the MATLAB workspace or path. Type "which -all arm2" at the command line to find the other uses of this name. You should
+change the name of the model to avoid problems.] 
+[> 位置：build_arm2 (第 4 行)] 
+BUILD_ARM2=PASS (saved; simulation compilation checked separately)
+VALIDATION_A=PASS max error=8.49147528772e-14 %
+VALIDATION_B=PASS drift=5.63312739332e-08

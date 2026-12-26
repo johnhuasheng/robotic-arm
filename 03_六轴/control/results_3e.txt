@@ -1,0 +1,36 @@
+3e run 2026-10-31 22:08:48  MATLAB 24.2.0.2712019 (R2024b)
+waypoint  1 home         q = [    0.000   74.369  -90.000    0.000  -74.369    0.000] deg
+waypoint  2 above grasp  q = [   26.565   73.588 -107.575    0.000  -56.013   26.565] deg
+waypoint  3 grasp        q = [   26.565   59.813 -118.089    0.000  -31.724   26.565] deg
+waypoint  4 grasp        q = [   26.565   59.813 -118.089    0.000  -31.724   26.565] deg
+waypoint  5 above grasp  q = [   26.565   73.588 -107.575    0.000  -56.013   26.565] deg
+waypoint  6 above place  q = [  -38.660   76.821 -111.820    0.000  -55.001 -128.660] deg
+waypoint  7 place        q = [  -38.660   62.255 -122.546    0.000  -29.709 -128.660] deg
+waypoint  8 place        q = [  -38.660   62.255 -122.546    0.000  -29.709 -128.660] deg
+waypoint  9 above place  q = [  -38.660   76.821 -111.820    0.000  -55.001 -128.660] deg
+waypoint 10 home         q = [    0.000   74.369  -90.000    0.000  -74.369   -0.000] deg
+segments T = [ 0.85 0.55 0.30 0.55 3.25 0.55 0.30 0.55 2.70] s, total 9.60 s
+[ref] peak speed / limit per joint = [ 0.977 0.828 0.646 0.000 0.958 0.995]; joint limits 1; min|sin q5| 0.496; min|sin(q3+phi)| 0.926; min W-J1 0.320 m; min TCP height 0.080 m
+[ref] SPEC 5b soft limit (W and TCP at Y >= 80 mm, tolerance 1e-9 m) on all 9601 samples: min yW 0.250000 m, min yTCP 0.080000 m, min margin -1.388e-17 m at t = 1.400 s: PASS
+[ref] SPEC 5b wrist limit S3 (S3a: q3 < -105 -> q4 not in (45, 135); S3b: q3 < -130 -> |q5| <= 65 deg) on all 9601 samples: q3 -122.55..-90.00 deg, q4 0.00..0.00 deg, |q5| max 74.37 deg: PASS
+[ref] approach/retreat segments are joint-space quintics: max deviation from the straight vertical line 5.019 mm
+[ref] checks (speed <= SPEC 5a, limits, singularity margins as in 3a, SPEC 5b soft limit S1/S2 and wrist limit S3): PASS
+gains from diag M(q_start), nominal payload 0.25 kg: Kp = [ 31.42 43.08 12.28 1.466 1.476 0.01123] N*m/rad, Kd = [ 5.237 7.18 2.047 0.2443 0.246 0.001872] N*m*s/rad; computed torque kp = 144, kd = 24
+PD    m_p=0.00: TCP error RMS 72.4452 mm, max 82.7861 mm (motion), final 78.8517 mm at t=10.10 s; peak |tau| = [ 0.826 7.221 2.628 0.086 0.093 0.000] N*m; motor side M1..M6 = [ 0.826 7.221 2.628 0.086 0.093 0.000]; 7 s wall
+PD    m_p=0.25: TCP error RMS 78.2494 mm, max 88.7400 mm (motion), final 88.9164 mm at t=10.10 s; peak |tau| = [ 0.944 7.888 3.159 0.117 0.206 0.000] N*m; motor side M1..M6 = [ 0.944 7.888 3.159 0.117 0.206 0.000]; 2 s wall
+PD    m_p=0.50: TCP error RMS 84.4504 mm, max 98.9267 mm (motion), final 99.1253 mm at t=10.10 s; peak |tau| = [ 1.079 8.539 3.652 0.148 0.306 0.000] N*m; motor side M1..M6 = [ 1.079 8.539 3.652 0.148 0.306 0.000]; 2 s wall
+PD+G  m_p=0.00: TCP error RMS 21.7179 mm, max 37.6393 mm (motion), final 20.3007 mm at t=10.10 s; peak |tau| = [ 0.766 7.155 3.071 0.117 0.047 0.000] N*m; motor side M1..M6 = [ 0.766 7.155 3.071 0.117 0.047 0.000]; 7 s wall
+PD+G  m_p=0.25: TCP error RMS 6.6393 mm, max 16.3573 mm (motion), final 0.0298 mm at t=10.10 s; peak |tau| = [ 0.938 7.928 3.149 0.165 0.055 0.000] N*m; motor side M1..M6 = [ 0.938 7.928 3.149 0.165 0.055 0.000]; 7 s wall
+PD+G  m_p=0.50: TCP error RMS 15.1123 mm, max 25.9997 mm (motion), final 15.0390 mm at t=10.10 s; peak |tau| = [ 1.116 8.654 3.563 0.210 0.127 0.000] N*m; motor side M1..M6 = [ 1.116 8.654 3.563 0.210 0.127 0.000]; 6 s wall
+CT    m_p=0.00: TCP error RMS 11.2366 mm, max 13.2417 mm (motion), final 12.1979 mm at t=10.10 s; peak |tau| = [ 0.694 6.914 3.071 0.112 0.034 0.000] N*m; motor side M1..M6 = [ 0.694 6.914 3.071 0.112 0.034 0.000]; 7 s wall
+CT    m_p=0.25: TCP error RMS 0.0000 mm, max 0.0000 mm (motion), final 0.0000 mm at t=10.10 s; peak |tau| = [ 0.807 7.689 3.142 0.156 0.036 0.000] N*m; motor side M1..M6 = [ 0.807 7.689 3.142 0.156 0.036 0.000]; 7 s wall
+CT    m_p=0.50: TCP error RMS 10.3004 mm, max 11.8718 mm (motion), final 11.8651 mm at t=10.10 s; peak |tau| = [ 0.919 8.481 3.651 0.199 0.078 0.000] N*m; motor side M1..M6 = [ 0.919 8.481 3.651 0.199 0.078 0.000]; 7 s wall
+[motor] max motor-side peak over all 9 runs vs 3b required (SF2) torque:
+    J1/M1  peak 1.1161 N*m, required 1.5911 N*m, ratio 0.702
+    J2/M2  peak 8.6538 N*m, required 26.8590 N*m, ratio 0.322
+    J3/M3  peak 3.6521 N*m, required 9.5333 N*m, ratio 0.383
+    J4/M4  peak 0.2097 N*m, required 2.3001 N*m, ratio 0.091
+    J5/M5  peak 0.3064 N*m, required 2.3001 N*m, ratio 0.133
+    J6/M6  peak 0.0001 N*m, required 0.0006 N*m, ratio 0.165
+[motor] M1..M5 peaks within the SF2 requirement: PASS (M6 required value is a placeholder, see 3a report)
+DONE

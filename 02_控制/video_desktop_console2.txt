@@ -1,0 +1,1 @@
+VIDEO_PREVIEW_READY: actual C2/mp0.3; set Y-up/Front and write.

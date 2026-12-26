@@ -1,0 +1,14 @@
+scan case1 CSV residual=4.88498130835069e-15 torque-law residual=0 FK=1.38777878078145e-16 integral_vs_trapezoid=2.88326541105985e-08
+scan case2 CSV residual=4.88498130835069e-15 torque-law residual=0 FK=1.17756934401283e-16 integral_vs_trapezoid=1.53572468654644e-08
+scan case3 CSV residual=4.88498130835069e-15 torque-law residual=0 FK=1.21182572286417e-16 integral_vs_trapezoid=6.02100883820983e-09
+scan case4 CSV residual=3.99680288865056e-15 torque-law residual=0 FK=1.24126707662364e-16 integral_vs_trapezoid=1.28867372163957e-08
+scan case5 CSV residual=4.88498130835069e-15 torque-law residual=0 FK=1.24126707662364e-16 integral_vs_trapezoid=6.74722397712383e-09
+scan case6 CSV residual=4.21884749357559e-15 torque-law residual=0 FK=1.24126707662364e-16 integral_vs_trapezoid=2.72652971253511e-09
+pid case1 CSV residual=3.33066907387547e-16 torque-law residual=0 FK=1.17756934401283e-16 integral_vs_trapezoid=6.27549393683981e-09
+pid case2 CSV residual=4.66293670342566e-15 torque-law residual=0 FK=1.24126707662364e-16 integral_vs_trapezoid=1.80652672157437e-08
+pid case3 CSV residual=4.44089209850063e-15 torque-law residual=0 FK=1.24126707662364e-16 integral_vs_trapezoid=2.82692749686494e-08
+Nine real cases; max CSV residual=4.88498130835069e-15; max control-law residual=0; max referenceFK=1.38777878078145e-16
+Acceleration Cartesian residual=9.39317122047928e-17 m/s^2; ID torque decomposition residual=0 N*m.
+Finite differences: halving step reduces max acceleration difference by approximately4 on both axes.
+C3 compensation selector verified false; integrator present; no saturation.
+SUPPLEMENT_NUMERIC_AUDIT=PASS

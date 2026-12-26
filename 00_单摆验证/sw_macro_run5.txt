@@ -1,0 +1,3 @@
+COM typed connection created
+revision=33.5.0
+RunMacro2 returned=True; swRunMacroError=0

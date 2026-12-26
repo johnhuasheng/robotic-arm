@@ -1,0 +1,9 @@
+﻿VIDEO_STATUS=PARTIAL_VISUAL_LIMITATION
+Actual C2, actual payload=0.3kg, nominal payload=0.3kg.
+Delivered C2_mp03_Yup.mp4 comes from actual smwritevideo candidate C2_mp03_Yup_174059.mp4.
+960x720, 30fps, 91 decoded frames, duration3.0333s, Y-up coordinate marker verified.
+NUMERIC_CONTROL_VALIDATION=PASS; six cases, unchanged gains and thresholds.
+VISUAL_FULL_FRAMING=NOT_PASSED: forearm endpoint clipped at right edge near initial pose.
+Reframing retry C2_mp03_Yup_182038.mp4 failed collapsed-viewport check; retained separately.
+Legacy Mechanics Explorer asynchronous exporter and docked viewport state caused failures; see LOG.md and CONTROL.md.
+No synthetic/reconstructed animation substituted. Final video remains partial, not all-deliverables PASS.

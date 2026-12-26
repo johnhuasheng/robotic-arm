@@ -1,0 +1,7 @@
+At C:\Users\HJK\Desktop\机器人期末作业\env_probe.ps1:12 char:80
++ ... ring; Add-Content $log "COM 鎺㈡祴寮傚父锛?($_.Exception.Message)"; exit 1 }
++                                                               ~~~~~~~~~~~
+The string is missing the terminator: ".
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : TerminatorExpectedAtEndOfString
+ 

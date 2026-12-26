@@ -1,0 +1,32 @@
+                  max_fk_error_m: 1.2413e-16
+                 min_abs_detJ_m2: 0.0478
+                  min_abs_sin_q2: 0.9552
+    min_elbow_above_ray_cross_m2: 0.0478
+                      q2_min_deg: -107.2175
+                      q2_max_deg: -95.7392
+
+    {'MultibodyExplorer'   }
+    {'addlistener'         }
+    {'delete'              }
+    {'eq'                  }
+    {'findobj'             }
+    {'findprop'            }
+    {'ge'                  }
+    {'getCameraManager'    }
+    {'getTree'             }
+    {'getViewer'           }
+    {'gt'                  }
+    {'hasStateChanged'     }
+    {'isvalid'             }
+    {'le'                  }
+    {'listener'            }
+    {'lt'                  }
+    {'manageCameras'       }
+    {'maximize'            }
+    {'minimize'            }
+    {'ne'                  }
+    {'notify'              }
+    {'restore'             }
+    {'restoreExplorerState'}
+    {'saveExplorerState'   }
+

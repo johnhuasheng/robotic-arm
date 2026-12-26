@@ -1,0 +1,27 @@
+soft limit scan 2026-10-30 07:26:00  MATLAB 24.2.0.2712019 (R2024b); ySoft = 0.080 m
+[3c poses] name, yW, yTCP, margin (mm), soft limit (q as stored in Asm6.cs, rounded to 1e-4 deg):
+    zero           yW   240.00  yTCP   240.00  margin   160.000000  allowed
+    grasp          yW   250.00  yTCP    80.00  margin    -0.000001  VIOLATES
+    place          yW   250.00  yTCP    80.00  margin     0.000125  allowed
+    demo           yW   305.73  yTCP   138.32  margin    58.317537  allowed
+    q2min_q3max    yW  -104.06  yTCP  -224.26  margin  -304.264069  VIOLATES
+    q2min_q3min    yW    41.53  yTCP    85.53  margin   -38.473538  VIOLATES
+    q2max_q3max    yW   400.36  yTCP   485.36  margin   320.358984  allowed
+    q2max_q3min    yW   365.00  yTCP   365.00  margin   285.000000  allowed
+    q2up_q3min     yW   279.47  yTCP   132.25  margin    52.250093  allowed
+    q5max          yW   249.50  yTCP   413.70  margin   169.497475  allowed
+    q5min          yW   249.50  yTCP   205.50  margin   125.498237  allowed
+    q4_90_q5_90    yW   249.50  yTCP   249.50  margin   169.497475  allowed
+    q2_120_q3_m30  yW   636.51  yTCP   806.51  margin   556.506351  allowed
+    grasp from exact IK (rows 1-2): margin [ -1.39e-14 -1.39e-14] mm, allowed
+    place from exact IK (rows 1-2): margin [ -1.39e-14 -1.39e-14] mm, allowed
+[map] closed-form yW vs fk_6r on 4839 grid points: max diff 1.11e-16 m
+[map] share of the q2-q3 joint box with yW >= 80 mm: 72.3 %; with yW >= 250 mm (any tool direction): 57.3 %
+    q3 = -150 deg: smallest allowed q2 =   14.75 deg (tool up) /   79.00 deg (tool down)
+    q3 = -120 deg: smallest allowed q2 =   24.50 deg (tool up) /   61.00 deg (tool down)
+    q3 =  -90 deg: smallest allowed q2 =   18.00 deg (tool up) /   45.25 deg (tool down)
+    q3 =  -60 deg: smallest allowed q2 =    7.25 deg (tool up) /   30.25 deg (tool down)
+    q3 =  -30 deg: smallest allowed q2 =   -5.50 deg (tool up) /   15.50 deg (tool down)
+    q3 =    0 deg: smallest allowed q2 =  -19.50 deg (tool up) /    1.25 deg (tool down)
+[cad poses] 56 poses written to results\soft_limit_cad_poses.csv (all satisfy the soft limit; edge poses have margin <= 0.106 mm)
+DONE

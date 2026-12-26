@@ -1,0 +1,30 @@
+3b dynamics 2026-10-31 22:06:27  MATLAB 24.2.0.2712019 (R2024b)
+SW product-of-inertia sign (tensor off-diagonal = s * SW value), from the sign-probe principal axis: s = -1
+max asymmetry of SW inertia matrices before symmetrising: 0.000e+00 kg*m^2
+body masses CAD  [kg]: [3.582 1.05 0.8709 0.7115 0.409 0.03946] (sum 6.663)
+body masses 3a estimate: [1.9 1.1 0.75 0.65 0.32 0.05] (sum 4.770)
+gripper CAD 0.2179 kg (3a estimate 0.30); payload 0.50 kg
+not in the dynamic chain: base 3.6871 kg
+not in the dynamic chain: sign_probe 0.0180 kg
+  b1 COM [mm] = [13.74 141.2 9.432]
+  b2 COM [mm] = [186.5 0.004669 -23.8]
+  b3 COM [mm] = [-20.11 31.64 -1.257e-06]
+  b4 COM [mm] = [161.7 0.004142 12.37]
+  b5 COM [mm] = [18.04 -6.615e-06 0.08231]
+  b6 COM [mm] = [66 -1.415e-17 -9.016e-16]
+own RNE vs rigidBodyTree inverseDynamics with CAD inertia: max |diff| 7.105e-15 N*m (criterion 1e-9)
+trajectory peaks |tau| (N*m): arm / gripper / payload / total
+    J1  0.5637 / 0.0702 / 0.1617 / 0.7955
+    J2  5.1726 / 0.5887 / 1.3509 / 7.0459
+    J3  1.6293 / 0.3200 / 0.7343 / 2.6836
+    J4  0.0479 / 0.0115 / 0.0431 / 0.1020
+    J5  0.0066 / 0.0148 / 0.0566 / 0.0781
+    J6  0.0000 / 0.0003 / 0.0000 / 0.0003
+drive requirement with CAD inertia (SF 2) vs 3a estimate; motor side with the 3a ratios, eta 0.70:
+    J1/M1  traj 0.7955 static 0.0000 required 1.5911 (3a 1.4872)  motor 0.0379 N*m @ 600 rpm
+    J2/M2  traj 7.0459 static 13.4295 required 26.8590 (3a 25.6840)  motor 0.3837 N*m @ 1000 rpm
+    J3/M3  traj 2.6836 static 4.7666 required 9.5333 (3a 9.1542)  motor 0.1362 N*m @ 1000 rpm
+    J4/M4  traj 0.1020 static 1.1501 required 2.3001 (3a 2.4579)  motor 0.0657 N*m @ 750 rpm
+    J5/M5  traj 0.0781 static 1.1500 required 2.3001 (3a 2.4579)  motor 0.0657 N*m @ 750 rpm
+    J6/M6  traj 0.0003 static 0.0000 required 0.0006 (3a 0.0002)  motor 0.0024 N*m @ 450 rpm
+DONE

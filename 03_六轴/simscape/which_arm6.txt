@@ -1,0 +1,2 @@
+C:\Users\HJK\Desktop\机器人期末作业\03_六轴\simscape\arm6.slx
+count=1

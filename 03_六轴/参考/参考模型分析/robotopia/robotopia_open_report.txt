@@ -1,0 +1,6 @@
+﻿file=C:\Users\HJK\Desktop\机器人期末作业\六轴机械臂\6 axis robot\robotopia.SLDASM
+OpenDoc6 errors=0 warnings=0 seconds=10.2
+title=robotopia.SLDASM readOnly=True saveFlag=True
+WhatsWrongCount=0
+assemblyBox_mm min=(-1669.997,-8.778,-2332.937) max=(237.381,2095.627,276.233)
+components(all levels)=13 topLevel=13

@@ -1,0 +1,12 @@
+COM typed connection created
+revision=33.5.0
+RunMacro2 returned=True; swRunMacroError=0
+Exception calling "Run" with "2" argument(s): "Error=1003; Mid-plane extrusion with through holes failed
+"
+At C:\Users\HJK\Desktop\机器人期末作业\run_sw.ps1:10 char:2
++  [LinkAutomation]::Run($PSScriptRoot, $Mode)
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : Exception
+ 
+

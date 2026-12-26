@@ -1,0 +1,43 @@
+﻿18:43:46 | INFO: Data are loaded, start creating Blender stuff
+18:43:46 | INFO: Blender create Mesh node 0
+18:43:46 | INFO: Blender create Mesh node 1
+18:43:46 | INFO: Blender create Mesh node 2
+18:43:46 | INFO: Blender create Mesh node 3
+18:43:46 | INFO: Blender create Mesh node 4
+18:43:46 | INFO: Blender create Mesh node 5
+18:43:46 | INFO: Blender create Mesh node 6
+18:43:46 | INFO: Blender create Mesh node 7
+18:43:46 | INFO: Blender create Mesh node 8
+18:43:46 | INFO: Blender create Mesh node 9
+18:43:46 | INFO: Blender create Mesh node 10
+18:43:46 | INFO: Blender create Mesh node 11
+18:43:46 | INFO: Blender create Mesh node 12
+18:43:46 | INFO: Blender create Mesh node 13
+18:43:46 | INFO: glTF import finished in 0.14s
+blender.exe : C:\Users\HJK\Desktop\机器人期末作业\03_六轴\cad\render\blender_render.py:30: DeprecationWarning: 'Material.use_nod
+es' is expected to be removed in Blender 6.0
+At line:1 char:774
++ ... _$($j[4])"; & $B --background --factory-startup --python blender_rend ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\HJK\De... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m = bpy.data.materials.new('R_' + name); m.use_nodes = True
+C:\Users\HJK\Desktop\机器人期末作业\03_六轴\cad\render\blender_render.py:55: DeprecationWarning: 'Material.use_nodes' is expecte
+d to be removed in Blender 6.0
+  b = m.node_tree.nodes.get('Principled BSDF') if m and m.use_nodes else None
+C:\Users\HJK\Desktop\机器人期末作业\03_六轴\cad\render\blender_render.py:85: DeprecationWarning: 'Material.use_nodes' is expecte
+d to be removed in Blender 6.0
+  floor = bpy.context.object; fm = bpy.data.materials.new('R_floor'); fm.use_nodes = True
+C:\Users\HJK\Desktop\机器人期末作业\03_六轴\cad\render\blender_render.py:92: DeprecationWarning: 'World.use_nodes' is expected t
+o be removed in Blender 6.0
+  world = bpy.data.worlds.new('W'); scene.world = world; world.use_nodes = True
+00:02.328  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:26.500  render           | Saved: 'C:\Users\HJK\Desktop\机器人期末作业\03_六轴\cad\render\final\hero_light_front_left.png'
+material classes: {'orange': 2, 'green': 10, 'gunmetal': 6, 'silver': 16, 'blue': 2, 'black': 8, 'pcb': 1}
+bbox (-0.11, -0.244, 0.0) (0.4, 0.111, 0.508)
+cycles device: OPTIX
+RENDERED C:\Users\HJK\Desktop\机器人期末作业\03_六轴\cad\render\final\hero_light_front_left.png
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

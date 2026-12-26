@@ -1,0 +1,9 @@
+COM typed connection created
+revision=33.5.0
+READBACK path=C:\Users\HJK\Desktop\机器人期末作业\link.SLDPRT errors=0 warnings=128
+Exact extents m: -0.02,0.22,-0.015,0.015,-0.005,0.005
+Cylinder originXYZ,axisXYZ,radius m: 0,0,0.005,0,0,-1,0.004
+Cylinder originXYZ,axisXYZ,radius m: 0.2,0,0.005,0,0,-1,0.004
+Material=6061 合金 db=solidworks materials density=2700 kg/m^3
+Read-back mass=0.191685663947298 kg; COM=0.1,7.15856025064678E-19,-2.91282562282178E-21
+STATUS=PASS: saved native part extents, two D8 holes at x=0/0.2, Z axes, material and density

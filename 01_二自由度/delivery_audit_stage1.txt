@@ -1,0 +1,9 @@
+Actual saved data and model audit 2026-10-29 15:46:02
+A max error=8.49147528771959e-14 % <0.1%
+B drift=5.63312739331643e-08 <1e-5, 11792 samples, energy independently recomputed.
+C small 5s max angle error=1.42677154812976e-11 rad; C large 1s=3.0232409908848e-09 rad
+Original STEP-derived B drift=0.000300905028192784, preserved; archive hashes=20 verified.
+CSV Custom inertia readback and sign/order audited; all scientific plots valid PNG.
+which -all arm2:
+C:\Users\HJK\Desktop\机器人期末作业\01_二自由度\arm2.slx
+Actual PNG screenshots checked. DELIVERY_AUDIT=PASS

@@ -1,0 +1,6 @@
+﻿file=C:\Users\HJK\Desktop\机器人期末作业\六轴工业机器人Vika-350\六轴工业机器人Vika-350（内部传动结构完整）\R-350.SLDASM
+OpenDoc6 errors=-1 warnings=0 seconds=0.0
+title=R-350.SLDASM readOnly=True saveFlag=False
+WhatsWrongCount=0
+assemblyBox_mm min=(-2320,0,-1768.585) max=(6820,2621.802,1420.415)
+components(all levels)=572 topLevel=148

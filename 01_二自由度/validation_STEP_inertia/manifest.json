@@ -1,0 +1,102 @@
+﻿[
+    {
+        "path":  "validation_A_data.mat",
+        "sha256":  "DDAE31042414A51F5E646EBD6AEB81406F4326372C676594D6D08B8B47866840",
+        "action":  "moved"
+    },
+    {
+        "path":  "validation_A_gravity.png",
+        "sha256":  "C63B1BC7BEAA8F05B5A595008E3F71431586A258A8AF4491CCAE7D905C357BC7",
+        "action":  "moved"
+    },
+    {
+        "path":  "validation_B_data.mat",
+        "sha256":  "AE11378AA45BB24D83E9CFF095A2807856D09B52A3329FB9904A0A9B109BE095",
+        "action":  "moved"
+    },
+    {
+        "path":  "validation_B_energy.png",
+        "sha256":  "94988FB6C0424A58B92C2216305B9E7EAD037F231E3F3AE58156CA13C59450B6",
+        "action":  "moved"
+    },
+    {
+        "path":  "results_stage1.txt",
+        "sha256":  "529803DCB73A74B78CD374EE0091C19AA6A368CD5B1C24A8523A85316F02771B",
+        "action":  "moved"
+    },
+    {
+        "path":  "dynamics_run1.txt",
+        "sha256":  "CC632B8C68AABA1BE63637194C10A90EF59AC668CA6FABF3C05EA2615842EDE8",
+        "action":  "moved"
+    },
+    {
+        "path":  "failure_diagnosis.txt",
+        "sha256":  "F26486406191D48F56BA6D776B6994D5CE36F5455F0FAE6C06D5DE18FEAF576C",
+        "action":  "moved"
+    },
+    {
+        "path":  "failure_diagnosis_run.txt",
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "action":  "moved"
+    },
+    {
+        "path":  "arm2.slx",
+        "sha256":  "8E1723BFAFAB71625CE452100A8700CE53B1C25BF8C81906B391DC88BA30AE7B",
+        "action":  "copied"
+    },
+    {
+        "path":  "build_arm2.m",
+        "sha256":  "B033DF02AFBFA85D1B351DF9B138F5B75E8DF9831D7A8DD5B79BDDAAF602B900",
+        "action":  "copied"
+    },
+    {
+        "path":  "verify_dynamics.m",
+        "sha256":  "894D6DAFDD966C8374FAD5C9C1D2F018627F43A6E22D02412E575ECEB1244878",
+        "action":  "copied"
+    },
+    {
+        "path":  "arm_parameters.m",
+        "sha256":  "A4F51A27CA0A12112A24025F8793F6AFB9DD1B19242E0C37C69083D0F1B2FBEC",
+        "action":  "copied"
+    },
+    {
+        "path":  "arm_terms.m",
+        "sha256":  "B611E9A44E92BBF6586AD5D8D86AF6055F8A5B1F2B9595C6C82DD406E0B634B7",
+        "action":  "copied"
+    },
+    {
+        "path":  "arm_ode.m",
+        "sha256":  "550DD54583D5984DBEE632D45AE9668C4613D19DB69796D203EA4475960333F2",
+        "action":  "copied"
+    },
+    {
+        "path":  "massprops_table.csv",
+        "sha256":  "F31D2258830D281FE51797F05D74B0BB4ACB45649A874A50BA79837589F15A9E",
+        "action":  "copied"
+    },
+    {
+        "path":  "diagnose_saved_data.m",
+        "sha256":  "B953AEBEF39D727E51912C6144BF2EE6C58162EA0F0F768D97FED1102046C3F5",
+        "action":  "copied"
+    },
+    {
+        "path":  "README_STAGE1.md",
+        "sha256":  "97D854F752770A1F3906C364957A14C683DA8A838CA1D78B96457B2AF8DA3E01",
+        "action":  "copied"
+    },
+    {
+        "path":  "upper_arm.STEP",
+        "sha256":  "7DCADB503EC02B42172D9257B6747796CDABFB2528425C92626125E13CEE5318",
+        "action":  "copied"
+    },
+    {
+        "path":  "forearm.STEP",
+        "sha256":  "A7F61DFA00235CF9B332D464382C6BBEDAAEDE81001AFF01B700FB41A8997711",
+        "action":  "copied"
+    },
+    {
+        "path":  "kinematics_results.txt",
+        "sha256":  "FFF151234CF4B5EE8A9B91650E61A4E8DCB01C89F2C2F180C09F5A25A9D53C3A",
+        "action":  "copied"
+    }
+]

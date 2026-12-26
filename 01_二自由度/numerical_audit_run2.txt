@@ -1,0 +1,7 @@
+{错误使用 java.security.MessageDigest$Delegate/update
+为标量参数传递了非标量值
+
+出错 audit_stage1 (第 25 行)
+ md=java.security.MessageDigest.getInstance('SHA-256');md.update(typecast(bytes,'int8'));
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

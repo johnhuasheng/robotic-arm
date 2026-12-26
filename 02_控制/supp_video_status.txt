@@ -1,0 +1,9 @@
+VIDEO_2D_RENDER=PASS
+File=C:\Users\HJK\Desktop\机器人期末作业\02_控制\由仿真数据绘制_C1_C2_mp06_v1_attempt1.mp4
+Source=run_C1_mp_060.mat and run_C2_mp_060.mat
+Label=由仿真数据绘制; not Mechanics Explorer. PCHIP of actual joint states at30fps.
+Frames=91 Duration=3.0333 Size=1800x960
+Fixed bounds including both actual elbows/endpoints/all times, desired path and origin, margin0.06m.
+First/last decoded PNGs saved for visual inspection.
+
+VISUAL_QA=PASS: actual decoded first/last frames inspected; full arms/trails/desired path and Chinese source/time labels visible, no cropping. Method attempts=1, failures=0.

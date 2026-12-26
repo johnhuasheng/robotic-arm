@@ -1,0 +1,45 @@
+                    m: 0.1917
+                    d: 0.1000
+                  com: [0.1000 0 0]
+                   Ic: [1.6167e-05 9.0756e-04 9.2053e-04]
+                   Ip: 0.0028
+                   T0: 0.7718
+                  rho: 2700
+                    g: 9.8100
+                 sw_m: 0.1917
+               sw_com: [0.1000 7.1586e-19 -2.9128e-21]
+                sw_Ic: [1.6167e-05 9.0756e-04 9.2053e-04]
+                sw_Ip: 0.0028
+       mass_error_pct: 2.1720e-13
+        com_error_pct: 7.1586e-16
+    inertia_error_pct: [2.7245e-13 4.7785e-14 4.7112e-14]
+      pivot_error_pct: 9.1707e-14
+
+[警告: The model name 'pendulum' is shadowing another name in the MATLAB workspace or path. Type "which -all pendulum" at the command line to find the other uses of this name. You
+should change the name of the model to avoid problems.] 
+[> 位置：build_pendulum (第 10 行)] 
+Joint ports before/after sensor:
+      Inport: []
+     Outport: []
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: 471.0001
+       RConn: 472.0001
+    Ifaction: []
+       Reset: []
+       Event: []
+
+      Inport: []
+     Outport: []
+      Enable: []
+     Trigger: []
+       State: []
+       LConn: 471.0001
+       RConn: [472.0001 473.0001]
+    Ifaction: []
+       Reset: []
+       Event: []
+
+MODEL COMPILED SUCCESSFULLY
+SIMULATION PASS: Tsim=0.772189515455 s, T0=0.7718096149 s, error=0.0492220553 %

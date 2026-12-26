@@ -1,0 +1,91 @@
+﻿3f drawings 2026-11-01 22:29 (all)
+robot6.SLDASM in memory: unsaved changes False, deviation from the SPEC zero pose 1.110e-016 m
+R6-00 robot6 general arrangement
+  sheet gb_a2.drwdot 594x420 mm, scale 1:3, first angle True
+  view front (工程图视图1), scale 1:3 (sheet): outline 54..340 x 247..353 mm; sheet direction of model X (1,0) Y (0,1) Z (0,0)
+  view projected right (工程图视图2), scale 1:3 (sheet): outline 360..450 x 247..353 mm; sheet direction of model X (0,0) Y (0,1) Z (1,0)
+  view projected below (工程图视图3), scale 1:3 (sheet): outline 54..340 x 125..215 mm; sheet direction of model X (1,0) Y (0,0) Z (0,-1)
+  view iso (工程图视图4), scale 1:8 (own): outline 473..581 x 270..366 mm; sheet direction of model X (0.71,-0.41) Y (0,0.82) Z (-0.71,-0.41)
+  front view: 405 visible edges
+  edge J2: turret circle r40 at (60, 200, 22)
+  edge J3: elbow circle r31.5 at (310, 200, 31)
+  edge J5: forearm circle r26.5 at (530, 240, 32)
+  edge flange face: flange circle r23.5 at (600, 240, 0)
+  edge base foot: base circle r9 at (80, 0, 80)
+  ok   a2 (J2-J3): SolidWorks 250 mm, expected 250
+  ok   d4 (J3-J5 horizontal): SolidWorks 220 mm, expected 220
+  ok   d6 (J5-flange face): SolidWorks 70 mm, expected 70
+  ok   a3 (J3-J5 vertical): SolidWorks 40 mm, expected 40
+  ok   d1 (J2 above the table plane y = 0): SolidWorks 200 mm, expected 200
+  envelope at zero pose (mm): X -110.0..695.0, Y 0.0..267.5, Z -111.0..111.0; mass 10.568 kg
+  BOM 15 x 8, names filled 14:
+   | 14 | R6-14 | 连杆平行夹爪 | 1 | 6061 合金 | 0.22 | 0.22 |  
+   | 13 | R6-13 | 工具法兰 | 1 | 6061 合金 | 0.04 | 0.04 |  
+   | 12 | R6-12 | J6 电机 | 1 | AISI 1020 | 0.14 | 0.14 |  
+   | 11 | R6-11 | 腕部壳体 | 1 | 6061 合金 | 0.27 | 0.27 |  
+   | 10 | R6-10 | J5 一体化关节模组 | 1 | AISI 1020 | 0.23 | 0.23 |  
+   | 9 | R6-09 | 小臂 | 1 | 6061 合金 | 0.48 | 0.48 |  
+   | 8 | R6-08 | J4 电机 | 1 | AISI 1020 | 0.39 | 0.39 |  
+   | 7 | R6-07 | 肘座 | 1 | 6061 合金 | 0.48 | 0.48 |  
+   | 6 | R6-06 | J3 一体化关节模组 | 1 | AISI 1020 | 0.51 | 0.51 |  
+   | 5 | R6-05 | 大臂 | 1 | 6061 合金 | 0.54 | 0.54 |  
+   | 4 | R6-04 | J2 一体化关节模组 | 1 | AISI 1020 | 0.71 | 0.71 |  
+   | 3 | R6-03 | J1 电机 | 1 | AISI 1020 | 0.42 | 0.42 |  
+   | 2 | R6-02 | 转台 | 1 | 6061 合金 | 2.44 | 2.44 |  
+   | 1 | R6-01 | 底座 | 1 | 6061 合金 | 3.69 | 3.69 |  
+   | 序号 | 代号 | 名称 | 数量 | 材料 | 单重 | 总重 | 备注
+  balloons 12
+  title block fields set: 9 (名称=六轴桌面机械臂 总装图, 代号=R6-00, 材料=见明细栏, 质量=10.57, 共X张=4, 第X张=1, 版本=v3.0, 设计日期=2026-11-01)
+  saved R6-00_robot6_GA.SLDDRW (1253455 B) and R6-00_robot6_GA.pdf (215861 B)
+R6-05 upper_arm
+  sheet gb_a3.drwdot 420x297 mm, scale 1:2, first angle True
+  view main (工程图视图1), scale 1:2 (sheet): outline 59..221 x 182..218 mm; sheet direction of model X (1,0) Y (0,1) Z (0,0)
+  view projected right (工程图视图2), scale 1:2 (sheet): outline 295..341 x 182..218 mm; sheet direction of model X (0,0) Y (0,1) Z (1,0)
+  view projected below (工程图视图3), scale 1:2 (sheet): outline 59..221 x 105..151 mm; sheet direction of model X (1,0) Y (0,0) Z (0,-1)
+  view iso (工程图视图4), scale 1:2 (sheet): outline 264..406 x 71..179 mm; sheet direction of model X (0.71,-0.41) Y (0,0.82) Z (-0.71,-0.41)
+  centre marks: True
+  visible edges: main 98, below 32, right 11
+  ok   a2 hub spacing: SolidWorks 250 mm, expected 250
+  ok   overall length: SolidWorks 300 mm, expected 300
+  ok   hub diameter: SolidWorks 50 mm, expected 50
+  ok   J2 shaft diameter: SolidWorks 20 mm, expected 20
+  ok   J3 shaft diameter: SolidWorks 20 mm, expected 20
+  ok   side plate thickness: SolidWorks 6 mm, expected 6
+  ok   gap between the plates: SolidWorks 18 mm, expected 18
+  ok   J3 shaft length: SolidWorks 66 mm, expected 66
+  title block fields set: 9 (名称=大臂, 代号=R6-05, 材料=6061 合金, 质量=0.539, 共X张=4, 第X张=2, 版本=v3.0, 设计日期=2026-11-01)
+  saved R6-05_upper_arm.SLDDRW (236879 B) and R6-05_upper_arm.pdf (135841 B)
+R6-09 forearm
+  sheet gb_a3.drwdot 420x297 mm, scale 1:2, first angle True
+  view main (工程图视图1), scale 1:2 (sheet): outline 65..215 x 180..220 mm; sheet direction of model X (1,0) Y (0,1) Z (0,0)
+  view projected right (工程图视图2), scale 1:2 (sheet): outline 295..341 x 180..220 mm; sheet direction of model X (0,0) Y (0,1) Z (1,0)
+  view projected below (工程图视图3), scale 1:2 (sheet): outline 65..215 x 105..151 mm; sheet direction of model X (1,0) Y (0,0) Z (0,-1)
+  view iso (工程图视图4), scale 1:2 (sheet): outline 268..402 x 73..177 mm; sheet direction of model X (0.71,-0.41) Y (0,0.82) Z (-0.71,-0.41)
+  centre marks: True
+  visible edges: main 43, below 54, right 27
+  ok   J4 flange face to J5: SolidWorks 190 mm, expected 190
+  ok   overall length (J4 shaft end to the J5 bearing ring r26.5; the r25 fork arc lies behind it): SolidWorks 274.5 mm, expected 274.5
+  ok   J5 bore diameter: SolidWorks 16 mm, expected 16
+  ok   J4 shaft diameter: SolidWorks 20 mm, expected 20
+  ok   J4 flange diameter: SolidWorks 52 mm, expected 52
+  ok   side plate thickness: SolidWorks 5 mm, expected 5
+  ok   fork cheek thickness: SolidWorks 8 mm, expected 8
+  ok   fork opening: SolidWorks 44 mm, expected 44
+  title block fields set: 9 (名称=小臂, 代号=R6-09, 材料=6061 合金, 质量=0.485, 共X张=4, 第X张=3, 版本=v3.0, 设计日期=2026-11-01)
+  saved R6-09_forearm.SLDDRW (240372 B) and R6-09_forearm.pdf (141140 B)
+R6-13 flange
+  sheet gb_a3.drwdot 420x297 mm, scale 2:1, first angle True
+  view main (工程图视图1), scale 2:1 (sheet): outline 84..196 x 144..256 mm; sheet direction of model X (0,0) Y (0,1) Z (-1,0)
+  view projected right (工程图视图2), scale 2:1 (sheet): outline 266..294 x 144..256 mm; sheet direction of model X (1,0) Y (0,1) Z (0,0)
+  view projected below (工程图视图3), scale 2:1 (sheet): outline 84..196 x 86..114 mm; sheet direction of model X (0,-1) Y (0,0) Z (-1,0)
+  view iso (工程图视图4), scale 1:1 (own): outline 309..361 x 112..188 mm; sheet direction of model X (0.71,-0.41) Y (0,0.82) Z (-0.71,-0.41)
+  centre marks: True
+  visible edges: main 7, below 2, right 2
+  hole circles found: 6
+  ok   bolt circle (opposite hole centres): SolidWorks 36 mm, expected 36
+  ok   hole diameter: SolidWorks 5 mm, expected 5
+  ok   outside diameter: SolidWorks 50 mm, expected 50
+  ok   thickness: SolidWorks 8 mm, expected 8
+  title block fields set: 9 (名称=工具法兰, 代号=R6-13, 材料=6061 合金, 质量=0.039, 共X张=4, 第X张=4, 版本=v3.0, 设计日期=2026-11-01)
+  saved R6-13_flange.SLDDRW (165523 B) and R6-13_flange.pdf (129375 B)
+dimensions 25, failed checks 0
